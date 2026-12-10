@@ -1,0 +1,23 @@
+/* core/image: glass frame. */
+
+.wp-block-image.is-style-glass {
+	border-radius: var(--wp--custom--radius--large);
+	padding: 0.5rem;
+	width: fit-content;
+	max-width: 100%;
+	box-sizing: border-box;
+}
+
+.wp-block-image.is-style-glass.aligncenter,
+.wp-block-image.is-style-glass:where(:not(.alignleft):not(.alignright)) {
+	margin-inline: auto;
+}
+
+.wp-block-image.is-style-glass img {
+	border-radius: calc(var(--wp--custom--radius--large) - 0.5rem);
+	display: block;
+}
+
+.wp-block-image.is-style-glass figcaption {
+	margin: 0.6rem 0.5rem 0.25rem;
+}

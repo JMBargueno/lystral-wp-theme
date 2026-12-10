@@ -1,0 +1,17 @@
+/* core/post-terms: glass pills. */
+
+.wp-block-post-terms.is-style-glass {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+}
+
+.wp-block-post-terms.is-style-glass .wp-block-post-terms__separator {
+	display: none;
+}
+
+.wp-block-post-terms.is-style-glass a {
+	border-radius: var(--wp--custom--radius--pill);
+	color: var(--wp--preset--color--contrast);
+	padding: 0.25em 0.8em;
+}

@@ -1,0 +1,22 @@
+/* core/query-pagination */
+
+.wp-block-query-pagination .page-numbers {
+	border-radius: var(--wp--custom--radius--pill);
+	display: inline-block;
+	min-width: 2.25em;
+	padding: 0.4em 0.6em;
+	text-align: center;
+}
+
+.wp-block-query-pagination .page-numbers.current {
+	background: var(--wp--custom--glass--highlight);
+	box-shadow: inset 0 0 0 1px var(--wp--custom--glass--edge);
+	color: var(--wp--preset--color--contrast);
+}
+
+.wp-block-query-pagination.is-style-glass {
+	border-radius: var(--wp--custom--radius--pill);
+	padding: 0.5rem 1.25rem;
+	width: fit-content;
+	margin-inline: auto;
+}

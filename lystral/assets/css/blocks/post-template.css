@@ -1,0 +1,23 @@
+/* core/post-template: glass cards. */
+
+.wp-block-post-template.wp-block-post-template.is-style-glass > .wp-block-post {
+	border-radius: var(--wp--custom--radius--large);
+	padding: var(--wp--preset--spacing--40);
+	transition: transform 0.4s var(--wp--custom--ease);
+}
+
+.wp-block-post-template.is-style-glass > .wp-block-post:hover {
+	transform: translateY(-4px);
+}
+
+.wp-block-post-template.is-style-glass .wp-block-post-featured-image {
+	margin-bottom: var(--wp--preset--spacing--40);
+}
+
+.wp-block-post-template.is-style-glass .wp-block-post-featured-image :is(img, a) {
+	border-radius: calc(var(--wp--custom--radius--large) - 0.5rem);
+}
+
+.wp-block-post-template.is-style-glass:not(.is-layout-grid) > .wp-block-post + .wp-block-post {
+	margin-block-start: var(--wp--preset--spacing--40);
+}

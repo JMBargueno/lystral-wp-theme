@@ -1,0 +1,233 @@
+/*
+ * Lystral glass.
+ *
+ * Two recipes, both driven by the --wp--custom--glass--* tokens in theme.json:
+ *
+ * 1. Panels (containers). The frosted layer sits on ::before and the gradient edge on
+ *    ::after, so the element itself never gets a backdrop-filter. That keeps glass
+ *    children (buttons, cards) refracting the page instead of their parent, and keeps
+ *    position: fixed descendants (the mobile menu) anchored to the viewport.
+ * 2. Elements (leaves such as buttons and inputs). Glass is painted on the element.
+ */
+
+body {
+	--lystral-backdrop:
+		blur(var(--wp--custom--glass--blur)) saturate(var(--wp--custom--glass--saturate))
+		brightness(var(--wp--custom--glass--brightness));
+	--lystral-tint: var(--wp--custom--glass--tint);
+	--lystral-tint-accent: color-mix(in srgb, var(--wp--preset--color--accent) 20%, transparent);
+}
+
+/* ---------- 1. Panels ---------- */
+
+:is(
+.wp-block-group,
+.wp-block-column,
+.wp-block-columns,
+.wp-block-media-text,
+.wp-block-details,
+.wp-block-quote,
+.wp-block-pullquote,
+.wp-block-code,
+.wp-block-preformatted,
+.wp-block-list,
+.wp-block-table
+):is(.is-style-glass, .is-style-glass-tinted, .is-style-glass-outline),
+.wp-block-post-template.is-style-glass > .wp-block-post,
+.wp-block-cover.is-style-glass > .wp-block-cover__inner-container,
+.lystral-glass-panel {
+	position: relative;
+	isolation: isolate;
+	box-sizing: border-box;
+	border: 0;
+	border-radius: var(--wp--custom--radius--large);
+	background: none;
+	padding: var(--wp--preset--spacing--50);
+}
+
+:is(
+.wp-block-group,
+.wp-block-column,
+.wp-block-columns,
+.wp-block-media-text,
+.wp-block-details,
+.wp-block-quote,
+.wp-block-pullquote,
+.wp-block-code,
+.wp-block-preformatted,
+.wp-block-list,
+.wp-block-table
+):is(.is-style-glass, .is-style-glass-tinted, .is-style-glass-outline)::before,
+.wp-block-post-template.is-style-glass > .wp-block-post::before,
+.wp-block-cover.is-style-glass > .wp-block-cover__inner-container::before,
+.lystral-glass-panel::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	border-radius: inherit;
+	background: var(--wp--custom--glass--sheen), var(--wp--custom--glass--fill), var(--lystral-tint);
+	box-shadow: var(--wp--custom--glass--shadow);
+	-webkit-backdrop-filter: var(--lystral-backdrop);
+	backdrop-filter: var(--lystral-backdrop);
+	pointer-events: none;
+}
+
+:is(
+.wp-block-group,
+.wp-block-column,
+.wp-block-columns,
+.wp-block-media-text,
+.wp-block-details,
+.wp-block-quote,
+.wp-block-pullquote,
+.wp-block-code,
+.wp-block-preformatted,
+.wp-block-list,
+.wp-block-table
+):is(.is-style-glass, .is-style-glass-tinted, .is-style-glass-outline)::after,
+.wp-block-post-template.is-style-glass > .wp-block-post::after,
+.wp-block-cover.is-style-glass > .wp-block-cover__inner-container::after,
+.lystral-glass-panel::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	border-radius: inherit;
+	padding: 1px;
+	background: var(--wp--custom--glass--border);
+	-webkit-mask:
+		linear-gradient(#000 0 0) content-box,
+		linear-gradient(#000 0 0);
+	-webkit-mask-composite: xor;
+	mask:
+		linear-gradient(#000 0 0) content-box exclude,
+		linear-gradient(#000 0 0);
+	pointer-events: none;
+}
+
+/* Tinted: the accent color bleeds into the glass. */
+.is-style-glass-tinted {
+	--lystral-tint: var(--lystral-tint-accent);
+}
+
+/* Outline: only the refracting edge, no frosted fill. */
+.is-style-glass-outline::before {
+	background: none;
+	box-shadow: none;
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+}
+
+/* ---------- 2. Elements ---------- */
+
+.wp-block-button:is(.is-style-glass, .is-style-glass-tinted) > .wp-block-button__link,
+.wp-block-search.is-style-glass .wp-block-search__inside-wrapper,
+.wp-block-navigation.is-style-glass,
+.wp-block-social-links.is-style-glass,
+.wp-block-query-pagination.is-style-glass,
+.wp-block-image.is-style-glass,
+.wp-block-tag-cloud.is-style-glass a,
+.wp-block-post-terms.is-style-glass a,
+p.is-style-pill,
+.lystral-glass {
+	background: var(--wp--custom--glass--fill), var(--lystral-tint);
+	border: 1px solid var(--wp--custom--glass--edge);
+	box-shadow: var(--wp--custom--glass--shadow);
+	-webkit-backdrop-filter: var(--lystral-backdrop);
+	backdrop-filter: var(--lystral-backdrop);
+}
+
+/* Glass pill paragraph: eyebrow labels above headings. */
+p.is-style-pill {
+	border-radius: var(--wp--custom--radius--pill);
+	color: var(--wp--preset--color--contrast);
+	display: flex;
+	align-items: center;
+	gap: 0.5em;
+	font-size: var(--wp--preset--font-size--small);
+	font-weight: 500;
+	line-height: 1.2;
+	padding: 0.5em 1em;
+	width: fit-content;
+}
+
+p.is-style-pill.has-text-align-center {
+	margin-inline: auto;
+}
+
+p.is-style-pill::before {
+	content: "";
+	width: 0.5em;
+	height: 0.5em;
+	border-radius: 50%;
+	background: var(--wp--preset--color--accent);
+	box-shadow: 0 0 0.75em var(--wp--preset--color--accent);
+	flex: none;
+}
+
+/* Gradient heading text. */
+:is(h1, h2, h3, h4, h5, h6).is-style-gradient {
+	background: var(--wp--preset--gradient--aurora);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+	-webkit-text-fill-color: transparent;
+	width: fit-content;
+}
+
+:is(h1, h2, h3, h4, h5, h6).is-style-gradient.has-text-align-center {
+	margin-inline: auto;
+}
+
+/* ---------- Fallbacks ---------- */
+
+/* No backdrop-filter: swap the translucent fill for a solid surface so text stays readable. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+
+	body {
+		--wp--custom--glass--fill: linear-gradient(var(--wp--custom--glass--solid), var(--wp--custom--glass--solid));
+	}
+}
+
+@media (prefers-reduced-transparency: reduce) {
+
+	body {
+		--wp--custom--glass--fill: linear-gradient(var(--wp--custom--glass--solid), var(--wp--custom--glass--solid));
+		--lystral-backdrop: none;
+	}
+}
+
+@media (forced-colors: active) {
+
+	:is(
+	.wp-block-group,
+	.wp-block-column,
+	.wp-block-columns,
+	.wp-block-media-text,
+	.wp-block-details,
+	.wp-block-quote,
+	.wp-block-pullquote,
+	.wp-block-code,
+	.wp-block-preformatted,
+	.wp-block-list,
+	.wp-block-table
+):is(.is-style-glass, .is-style-glass-tinted, .is-style-glass-outline),
+	.wp-block-post-template.is-style-glass > .wp-block-post,
+	.wp-block-cover.is-style-glass > .wp-block-cover__inner-container,
+	.lystral-glass-panel {
+		border: 1px solid CanvasText;
+	}
+
+	:is(h1, h2, h3, h4, h5, h6).is-style-gradient {
+		background: none;
+		color: CanvasText;
+		-webkit-text-fill-color: CanvasText;
+	}
+}
+
+/* A lone glass panel inside a column fills it, so side-by-side cards share one height. */
+.wp-block-column > :only-child:is(.wp-block-lystral-glass-card, .is-style-glass, .is-style-glass-tinted, .is-style-glass-outline) {
+	box-sizing: border-box;
+	height: 100%;
+}

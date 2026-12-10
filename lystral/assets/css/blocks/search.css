@@ -1,0 +1,52 @@
+/* core/search */
+
+.wp-block-search .wp-block-search__label {
+	display: block;
+	margin-bottom: 0.5em;
+}
+
+.wp-block-search .wp-block-search__input {
+	background: var(--wp--custom--glass--highlight);
+	border: 1px solid var(--wp--custom--glass--edge);
+	border-radius: var(--wp--custom--radius--pill);
+	color: var(--wp--preset--color--contrast);
+	padding: 0.75em 1.25em;
+}
+
+.wp-block-search.wp-block-search__button-inside .wp-block-search__inside-wrapper {
+	background: var(--wp--custom--glass--highlight);
+	border: 1px solid var(--wp--custom--glass--edge);
+	border-radius: var(--wp--custom--radius--pill);
+	padding: 0.3rem;
+}
+
+.wp-block-search.wp-block-search__button-inside .wp-block-search__input {
+	background: none;
+	border: 0;
+	box-shadow: none;
+	padding: 0.5em 1em;
+}
+
+.wp-block-search .wp-block-search__button {
+	margin-left: 0.5rem;
+}
+
+.wp-block-search.wp-block-search__button-inside .wp-block-search__button {
+	margin-left: 0;
+	padding: 0.65em 1.25em;
+}
+
+.wp-block-search.is-style-glass .wp-block-search__inside-wrapper {
+	border-radius: var(--wp--custom--radius--pill);
+	padding: 0.3rem;
+}
+
+.wp-block-search.is-style-glass .wp-block-search__input {
+	background: none;
+	border: 0;
+	box-shadow: none;
+}
+
+.wp-block-search.is-style-glass .wp-block-search__button {
+	margin-left: 0;
+}

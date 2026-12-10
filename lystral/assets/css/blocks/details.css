@@ -1,0 +1,48 @@
+/* core/details: custom marker and glass accordion items. */
+
+.wp-block-details > summary {
+	align-items: center;
+	color: var(--wp--preset--color--contrast);
+	cursor: pointer;
+	display: flex;
+	font-family: var(--wp--preset--font-family--display);
+	font-size: var(--wp--preset--font-size--large);
+	font-weight: 500;
+	gap: 1rem;
+	justify-content: space-between;
+	list-style: none;
+}
+
+.wp-block-details > summary::-webkit-details-marker {
+	display: none;
+}
+
+.wp-block-details > summary::after {
+	content: "";
+	flex: none;
+	width: 1.75rem;
+	height: 1.75rem;
+	border: 1px solid var(--wp--custom--glass--edge);
+	border-radius: 50%;
+	background:
+		linear-gradient(currentcolor, currentcolor) center / 0.7rem 1.5px no-repeat,
+		linear-gradient(currentcolor, currentcolor) center / 1.5px 0.7rem no-repeat,
+		var(--wp--custom--glass--highlight);
+	transition: transform 0.35s var(--wp--custom--ease);
+}
+
+.wp-block-details[open] > summary::after {
+	background:
+		linear-gradient(currentcolor, currentcolor) center / 0.7rem 1.5px no-repeat,
+		var(--wp--custom--glass--highlight);
+	transform: rotate(180deg);
+}
+
+.wp-block-details > :where(:not(summary)) {
+	margin-block: 0.75rem 0;
+}
+
+.wp-block-details.wp-block-details:is(.is-style-glass, .is-style-glass-tinted, .is-style-glass-outline) {
+	border-radius: var(--wp--custom--radius--medium);
+	padding: var(--wp--preset--spacing--40) var(--wp--preset--spacing--50);
+}

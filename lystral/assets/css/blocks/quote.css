@@ -1,0 +1,15 @@
+/* core/quote */
+
+.wp-block-quote > :first-child {
+	margin-top: 0;
+}
+
+.wp-block-quote cite {
+	display: block;
+	margin-top: 0.75em;
+}
+
+.wp-block-quote.is-style-plain {
+	border: 0;
+	padding-left: 0;
+}

@@ -1,0 +1,15 @@
+/* core/tag-cloud: glass pills. */
+
+.wp-block-tag-cloud.is-style-glass {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+.wp-block-tag-cloud.is-style-glass a {
+	border-radius: var(--wp--custom--radius--pill);
+	color: var(--wp--preset--color--contrast);
+	font-size: var(--wp--preset--font-size--small) !important;
+	margin: 0;
+	padding: 0.35em 0.9em;
+}

@@ -1,0 +1,21 @@
+/* core/cover: content sits in a glass panel over the media. */
+
+.wp-block-cover {
+	overflow: clip;
+}
+
+/* Edge to edge covers keep square corners; a radius set on the block still wins. */
+.wp-block-cover.alignfull {
+	border-radius: 0;
+}
+
+.wp-block-cover.is-style-glass > .wp-block-cover__inner-container {
+	width: fit-content;
+	max-width: min(100%, 46rem);
+	box-sizing: border-box;
+}
+
+.wp-block-cover.is-style-glass > .wp-block-cover__inner-container::before {
+	-webkit-backdrop-filter: blur(22px) saturate(var(--wp--custom--glass--saturate));
+	backdrop-filter: blur(22px) saturate(var(--wp--custom--glass--saturate));
+}

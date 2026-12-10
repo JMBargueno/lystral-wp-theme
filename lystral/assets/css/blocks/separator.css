@@ -1,0 +1,17 @@
+/* core/separator */
+
+.wp-block-separator.is-style-glow {
+	border: 0;
+	height: 1px;
+	background: linear-gradient(90deg, transparent, var(--wp--preset--color--accent) 30%, var(--wp--preset--color--accent-2) 70%, transparent);
+	box-shadow: 0 0 18px 0 color-mix(in srgb, var(--wp--preset--color--accent) 70%, transparent);
+	opacity: 0.8;
+}
+
+.wp-block-separator.is-style-glow:not(.alignwide):not(.alignfull) {
+	width: min(100%, 22rem);
+}
+
+.wp-block-separator.is-style-dots::before {
+	color: var(--wp--preset--color--contrast-3);
+}

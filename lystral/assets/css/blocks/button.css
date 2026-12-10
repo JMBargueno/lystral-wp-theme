@@ -1,0 +1,38 @@
+/* core/button: outline and glass variations. */
+
+.wp-block-button.is-style-outline > .wp-block-button__link:not(.has-background) {
+	background: transparent;
+	border: 1px solid var(--wp--custom--glass--edge);
+	box-shadow: none;
+	padding: calc(0.8em - 1px) calc(1.5em - 1px);
+}
+
+.wp-block-button.is-style-outline > .wp-block-button__link:not(.has-text-color) {
+	color: var(--wp--preset--color--contrast);
+}
+
+.wp-block-button.is-style-outline > .wp-block-button__link:not(.has-background):is(:hover, :focus-visible) {
+	background: var(--wp--custom--glass--highlight);
+	border-color: var(--wp--preset--color--contrast-3);
+}
+
+.wp-block-button:is(.is-style-glass, .is-style-glass-tinted) > .wp-block-button__link {
+	padding: calc(0.8em - 1px) calc(1.5em - 1px);
+}
+
+.wp-block-button:is(.is-style-glass, .is-style-glass-tinted) > .wp-block-button__link:not(.has-text-color) {
+	color: var(--wp--preset--color--contrast);
+}
+
+.wp-block-button:is(.is-style-glass, .is-style-glass-tinted) > .wp-block-button__link:is(:hover, :focus-visible) {
+	background:
+		linear-gradient(var(--wp--custom--glass--highlight), var(--wp--custom--glass--highlight)),
+		var(--wp--custom--glass--fill),
+		var(--lystral-tint);
+	border-color: var(--wp--preset--color--contrast-3);
+}
+
+.wp-block-button.is-style-glass-tinted > .wp-block-button__link {
+	--lystral-tint: color-mix(in srgb, var(--wp--preset--color--accent) 32%, transparent);
+	border-color: color-mix(in srgb, var(--wp--preset--color--accent) 55%, transparent);
+}

@@ -1,0 +1,62 @@
+/* core/list */
+
+.wp-block-list li + li,
+.wp-block-list li > .wp-block-list {
+	margin-top: 0.4em;
+}
+
+.wp-block-list li::marker {
+	color: var(--wp--preset--color--accent);
+}
+
+ul.wp-block-list.is-style-checks {
+	list-style: none;
+	padding-left: 0;
+}
+
+ul.wp-block-list.is-style-checks > li {
+	padding-left: 1.9em;
+	position: relative;
+}
+
+ul.wp-block-list.is-style-checks > li::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 0.3em;
+	width: 1.15em;
+	height: 1.15em;
+	border-radius: 50%;
+	background: color-mix(in srgb, var(--wp--preset--color--accent) 22%, transparent);
+	box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--wp--preset--color--accent) 55%, transparent);
+}
+
+ul.wp-block-list.is-style-checks > li::after {
+	content: "";
+	position: absolute;
+	left: 0.36em;
+	top: 0.62em;
+	width: 0.42em;
+	height: 0.22em;
+	border-left: 1.5px solid var(--wp--preset--color--accent);
+	border-bottom: 1.5px solid var(--wp--preset--color--accent);
+	transform: rotate(-45deg);
+}
+
+.wp-block-list.is-style-glass {
+	list-style-position: inside;
+}
+
+.wp-block-list.is-style-plain {
+	list-style: none;
+	padding-left: 0;
+}
+
+.wp-block-list.is-style-plain a {
+	color: var(--wp--preset--color--contrast-2);
+	text-decoration: none;
+}
+
+.wp-block-list.is-style-plain a:hover {
+	color: var(--wp--preset--color--contrast);
+}

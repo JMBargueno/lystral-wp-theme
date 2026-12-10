@@ -1,0 +1,29 @@
+/* core/post-comments-form */
+
+.wp-block-post-comments-form :is(textarea, input:not([type="submit"]):not([type="checkbox"])) {
+	background: var(--wp--custom--glass--highlight);
+	border: 1px solid var(--wp--custom--glass--edge);
+	border-radius: var(--wp--custom--radius--small);
+	color: var(--wp--preset--color--contrast);
+}
+
+.wp-block-post-comments-form .comment-form label {
+	display: block;
+	margin-bottom: 0.4em;
+}
+
+.wp-block-post-comments-form .comment-form-cookies-consent label {
+	display: inline;
+	font-weight: 400;
+}
+
+.wp-block-post-comments-form .comment-reply-title {
+	font-size: var(--wp--preset--font-size--x-large);
+	margin: 0 0 0.5em;
+}
+
+.wp-block-post-comments-form .comment-notes,
+.wp-block-post-comments-form .logged-in-as {
+	color: var(--wp--preset--color--contrast-3);
+	font-size: var(--wp--preset--font-size--small);
+}

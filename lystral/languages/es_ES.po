@@ -1,0 +1,1047 @@
+msgid ""
+msgstr "Project-Id-Version: Lystral
+Language: es_ES
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+Plural-Forms: nplurals=2; plural=(n != 1);
+"
+
+msgid "A clear first step, with no commitment"
+msgstr "Un primer paso claro y sin compromiso"
+
+msgid "A header that gets out of the way"
+msgstr "Una cabecera que no estorba"
+
+msgid "A short call or a message is enough to understand the goal and the constraints."
+msgstr "Una llamada breve o un mensaje bastan para entender el objetivo y los condicionantes."
+
+msgid "A short supporting sentence that says who this is for and what they get, in plain words."
+msgstr "Una frase breve de apoyo que diga para quién es y qué consigue, con palabras sencillas."
+
+msgid "About"
+msgstr "Quiénes somos"
+
+msgid "All rights reserved."
+msgstr "Todos los derechos reservados."
+
+msgid "All work is covered for two years. Materials keep the guarantee of their manufacturer."
+msgstr "Todo el trabajo tiene dos años de garantía. Los materiales mantienen la de su fabricante."
+
+msgid "And pauses on hover, on focus and for reduced motion."
+msgstr "Y se pausa al pasar el ratón, al enfocar y con movimiento reducido."
+
+msgid "Answer within one working day"
+msgstr "Respuesta en un día laborable"
+
+msgid "Answers before you ask"
+msgstr "Respuestas antes de que preguntes"
+
+msgid "Ask"
+msgstr "Consultar"
+
+msgid "Average first reply"
+msgstr "Primera respuesta media"
+
+msgid "Back to home"
+msgstr "Volver al inicio"
+
+msgid "Basic"
+msgstr "Básico"
+
+msgid "Blog"
+msgstr "Blog"
+
+msgid "Built from core blocks"
+msgstr "Hecho con bloques nativos"
+
+msgid "Built with WordPress and Lystral."
+msgstr "Hecho con WordPress y Lystral."
+
+msgid "Call us"
+msgstr "Llámanos"
+
+msgid "Categories"
+msgstr "Categorías"
+
+msgid "Change names, prices and inclusions. Keep the list short enough to compare at a glance."
+msgstr "Cambia nombres, precios y lo que incluyen. Mantén la lista corta para comparar de un vistazo."
+
+msgid "Checkmarks"
+msgstr "Marcas de verificación"
+
+msgid "Choose Complete"
+msgstr "Elegir Completo"
+
+msgid "Clear ideas, beautifully framed"
+msgstr "Ideas claras, bien enmarcadas"
+
+msgid "Clear pricing, tidy work and someone always answered the phone. That is rarer than it should be."
+msgstr "Precios claros, trabajo limpio y siempre alguien al teléfono. Es menos habitual de lo que debería."
+
+msgid "Clients who return"
+msgstr "Clientes que repiten"
+
+msgctxt "Color name"
+msgid "Accent"
+msgstr "Acento"
+
+msgctxt "Color name"
+msgid "Accent 2"
+msgstr "Acento 2"
+
+msgctxt "Color name"
+msgid "Accent 3"
+msgstr "Acento 3"
+
+msgctxt "Color name"
+msgid "Base"
+msgstr "Base"
+
+msgctxt "Color name"
+msgid "Contrast"
+msgstr "Contraste"
+
+msgctxt "Color name"
+msgid "Contrast muted"
+msgstr "Contraste atenuado"
+
+msgctxt "Color name"
+msgid "Contrast soft"
+msgstr "Contraste suave"
+
+msgctxt "Color name"
+msgid "Error"
+msgstr "Error"
+
+msgctxt "Color name"
+msgid "On accent"
+msgstr "Sobre acento"
+
+msgctxt "Color name"
+msgid "Success"
+msgstr "Éxito"
+
+msgctxt "Color name"
+msgid "Surface"
+msgstr "Superficie"
+
+msgctxt "Color name"
+msgid "Surface raised"
+msgstr "Superficie elevada"
+
+msgctxt "Color name"
+msgid "Warning"
+msgstr "Aviso"
+
+msgid "Company"
+msgstr "Empresa"
+
+msgid "Complete"
+msgstr "Completo"
+
+msgid "Contact"
+msgstr "Contacto"
+
+msgid "Contact details"
+msgstr "Datos de contacto"
+
+msgid "Cookies"
+msgstr "Cookies"
+
+msgid "Cover the doubts that stop people from getting in touch."
+msgstr "Resuelve las dudas que frenan a la gente antes de contactar."
+
+msgid "Custom"
+msgstr "A medida"
+
+msgctxt "Custom template name"
+msgid "Blank canvas"
+msgstr "Lienzo en blanco"
+
+msgctxt "Custom template name"
+msgid "Landing page"
+msgstr "Página de aterrizaje"
+
+msgctxt "Custom template name"
+msgid "Page without title"
+msgstr "Página sin título"
+
+msgctxt "Custom template name"
+msgid "Post with sidebar"
+msgstr "Entrada con barra lateral"
+
+msgid "Daniel R., property manager"
+msgstr "Daniel R., administrador de fincas"
+
+msgid "Dedicated project lead"
+msgstr "Responsable de proyecto dedicado"
+
+msgid "Describe your process so people know what happens after they get in touch."
+msgstr "Describe tu proceso para que se sepa qué ocurre después de contactar."
+
+msgid "Do you handle permits and paperwork?"
+msgstr "¿Os encargáis de licencias y trámites?"
+
+msgctxt "Duotone name"
+msgid "Accent"
+msgstr "Acento"
+
+msgctxt "Duotone name"
+msgid "Monochrome"
+msgstr "Monocromo"
+
+msgctxt "Duotone name"
+msgid "Violet"
+msgstr "Violeta"
+
+msgid "Each slide is a regular block: drop in images, videos or covers with text on top."
+msgstr "Cada diapositiva es un bloque normal: pon imágenes, vídeos o fondos con texto encima."
+
+msgid "Email"
+msgstr "Correo electrónico"
+
+msgid "Every section is made of standard blocks you can change in the site editor."
+msgstr "Cada sección está hecha con bloques estándar que puedes cambiar en el editor del sitio."
+
+msgid "Everything in Basic"
+msgstr "Todo lo del Básico"
+
+msgid "Everything in Complete"
+msgstr "Todo lo del Completo"
+
+msgid "Everything you need, nothing you do not"
+msgstr "Todo lo que necesitas y nada que te sobre"
+
+msgid "FAQ"
+msgstr "Preguntas frecuentes"
+
+msgid "Fast by default"
+msgstr "Rápido de serie"
+
+msgid "Features"
+msgstr "Características"
+
+msgid "Fixed price agreed before work starts"
+msgstr "Precio cerrado antes de empezar"
+
+msgctxt "Font family name"
+msgid "Manrope"
+msgstr "Manrope"
+
+msgctxt "Font family name"
+msgid "Monospace"
+msgstr "Monoespaciada"
+
+msgctxt "Font family name"
+msgid "Outfit"
+msgstr "Outfit"
+
+msgctxt "Font size name"
+msgid "2X large"
+msgstr "2X grande"
+
+msgctxt "Font size name"
+msgid "3X large"
+msgstr "3X grande"
+
+msgctxt "Font size name"
+msgid "Display"
+msgstr "Titular"
+
+msgctxt "Font size name"
+msgid "Extra large"
+msgstr "Extragrande"
+
+msgctxt "Font size name"
+msgid "Large"
+msgstr "Grande"
+
+msgctxt "Font size name"
+msgid "Medium"
+msgstr "Mediano"
+
+msgctxt "Font size name"
+msgid "Small"
+msgstr "Pequeño"
+
+msgid "For a single, well defined job."
+msgstr "Para un trabajo único y bien definido."
+
+msgid "For buildings and long engagements."
+msgstr "Para edificios y trabajos de larga duración."
+
+msgid "For projects with several stages."
+msgstr "Para proyectos con varias fases."
+
+msgid "Founder and director"
+msgstr "Fundadora y directora"
+
+msgid "Free first visit and assessment"
+msgstr "Primera visita y valoración gratuitas"
+
+msgid "Gallery"
+msgstr "Galería"
+
+msgid "Get a clear proposal"
+msgstr "Recibe una propuesta clara"
+
+msgid "Get in touch"
+msgstr "Contactar"
+
+msgid "Get started"
+msgstr "Empezar"
+
+msgid "Glass"
+msgstr "Cristal"
+
+msgid "Glass arrows and dots"
+msgstr "Flechas y puntos de cristal"
+
+msgid "Glass cards"
+msgstr "Tarjetas de cristal"
+
+msgid "Glass falls back to solid surfaces when a browser or a visitor needs it to."
+msgstr "El cristal pasa a superficies sólidas cuando el navegador o el visitante lo necesitan."
+
+msgid "Glass frame"
+msgstr "Marco de cristal"
+
+msgid "Glass outline"
+msgstr "Contorno de cristal"
+
+msgid "Glass panel"
+msgstr "Panel de cristal"
+
+msgid "Glass pill"
+msgstr "Píldora de cristal"
+
+msgid "Glass pills"
+msgstr "Píldoras de cristal"
+
+msgid "Glass that stays legible"
+msgstr "Cristal que se lee bien"
+
+msgid "Glow"
+msgstr "Resplandor"
+
+msgid "Go to slide %d"
+msgstr "Ir a la diapositiva %d"
+
+msgctxt "Gradient name"
+msgid "Accent"
+msgstr "Acento"
+
+msgctxt "Gradient name"
+msgid "Accent cool"
+msgstr "Acento frío"
+
+msgctxt "Gradient name"
+msgid "Aurora"
+msgstr "Aurora"
+
+msgctxt "Gradient name"
+msgid "Fade to base"
+msgstr "Fundido a base"
+
+msgctxt "Gradient name"
+msgid "Surface"
+msgstr "Superficie"
+
+msgid "Gradient text"
+msgstr "Texto degradado"
+
+msgid "Groups, columns, buttons and more gain glass styles. Nothing to learn, nothing locked in."
+msgstr "Grupos, columnas, botones y más ganan estilos de cristal. Nada que aprender, nada que te ate."
+
+msgid "Heroes, pricing, questions and calls to action, ready to drop into a page."
+msgstr "Cabeceras, precios, preguntas y llamadas a la acción, listas para insertar en una página."
+
+msgid "How it works"
+msgstr "Cómo funciona"
+
+msgid "How long does a typical project take?"
+msgstr "¿Cuánto dura un proyecto habitual?"
+
+msgid "Images, videos or covers"
+msgstr "Imágenes, vídeos o fondos"
+
+msgid "Is the quote really fixed?"
+msgstr "¿El presupuesto es realmente cerrado?"
+
+msgid "It depends on scope. After the first visit you get a schedule with dates for each stage."
+msgstr "Depende del alcance. Tras la primera visita recibes un calendario con fechas para cada fase."
+
+msgid "Journal"
+msgstr "Diario"
+
+msgid "Keeps schedules honest and everyone informed."
+msgstr "Mantiene los plazos realistas y a todo el mundo informado."
+
+msgid "Knows the regulations by heart and how to explain them."
+msgstr "Se sabe la normativa de memoria y sabe explicarla."
+
+msgid "Laura M., homeowner"
+msgstr "Laura M., propietaria"
+
+msgid "Legal"
+msgstr "Legal"
+
+msgid "Let us talk about your project"
+msgstr "Hablemos de tu proyecto"
+
+msgid "Lystral"
+msgstr "Lystral"
+
+msgid "Lystral: heroes"
+msgstr "Lystral: cabeceras de página"
+
+msgid "Lystral: posts"
+msgstr "Lystral: entradas"
+
+msgid "Lystral: sections"
+msgstr "Lystral: secciones"
+
+msgid "Made for small teams"
+msgstr "Pensado para equipos pequeños"
+
+msgid "Maintenance plan"
+msgstr "Plan de mantenimiento"
+
+msgid "Monday to Friday, 9:00 to 18:00"
+msgstr "De lunes a viernes, de 9:00 a 18:00"
+
+msgid "Most popular"
+msgstr "El más elegido"
+
+msgid "Names and faces build more trust than any slogan."
+msgstr "Nombres y caras generan más confianza que cualquier eslogan."
+
+msgid "New: version 1.0 is here"
+msgstr "Novedad: ya está aquí la versión 1.0"
+
+msgid "Next slide"
+msgstr "Diapositiva siguiente"
+
+msgid "No obligation proposal"
+msgstr "Propuesta sin compromiso"
+
+msgid "No page builder, no heavy scripts. Styles load only for the blocks on the page."
+msgstr "Sin maquetador ni scripts pesados. Los estilos solo se cargan para los bloques de la página."
+
+msgid "No results. Try a different search."
+msgstr "Sin resultados. Prueba con otra búsqueda."
+
+msgid "Notes, ideas and updates"
+msgstr "Notas, ideas y novedades"
+
+msgid "Nothing here yet. Check back soon."
+msgstr "Aún no hay nada por aquí. Vuelve pronto."
+
+msgid "On site every day, so details never slip."
+msgstr "En obra cada día, para que no se escape ningún detalle."
+
+msgid "On-site assessment"
+msgstr "Valoración in situ"
+
+msgid "One person who knows your project"
+msgstr "Una persona que conoce tu proyecto"
+
+msgid "One revision"
+msgstr "Una revisión"
+
+msgid "Open"
+msgstr "Abrir"
+
+msgid "Opening hours"
+msgstr "Horario"
+
+msgctxt "Pattern description"
+msgid "A compact glass pill with the site title and navigation only."
+msgstr "Una píldora de cristal compacta solo con el título del sitio y la navegación."
+
+msgctxt "Pattern description"
+msgid "A glass card with one message and two buttons over an aurora backdrop."
+msgstr "Una tarjeta de cristal con un mensaje y dos botones sobre un fondo de aurora."
+
+msgctxt "Pattern description"
+msgid "A pill-shaped glass search field."
+msgstr "Un campo de búsqueda de cristal con forma de píldora."
+
+msgctxt "Pattern description"
+msgid "A quiet row of client names."
+msgstr "Una fila discreta con nombres de clientes."
+
+msgctxt "Pattern description"
+msgid "A responsive grid of posts, each in a glass card."
+msgstr "Una rejilla adaptable de entradas, cada una en una tarjeta de cristal."
+
+msgctxt "Pattern description"
+msgid "A section heading followed by a glass slider. Swap the slides for your own images, videos or covers."
+msgstr "Un encabezado de sección seguido de un carrusel de cristal. Cambia las diapositivas por tus imágenes, vídeos o fondos."
+
+msgctxt "Pattern description"
+msgid "A single column list of posts separated by fine lines."
+msgstr "Una lista de entradas a una columna separadas por líneas finas."
+
+msgctxt "Pattern description"
+msgid "A single line with the site title and a short note."
+msgstr "Una sola línea con el título del sitio y una nota breve."
+
+msgctxt "Pattern description"
+msgid "An invitation to get in touch beside a glass card with contact details."
+msgstr "Una invitación a contactar junto a una tarjeta de cristal con los datos de contacto."
+
+msgctxt "Pattern description"
+msgid "Brand, three link columns and social links."
+msgstr "Marca, tres columnas de enlaces y redes sociales."
+
+msgctxt "Pattern description"
+msgid "Comment list in glass panels with the reply form."
+msgstr "Lista de comentarios en paneles de cristal con el formulario de respuesta."
+
+msgctxt "Pattern description"
+msgid "Eyebrow, large headline, two calls to action and a glass panel of highlights over an aurora backdrop."
+msgstr "Etiqueta, titular grande, dos llamadas a la acción y un panel de cristal con destacados sobre un fondo de aurora."
+
+msgctxt "Pattern description"
+msgid "Eyebrow, title and intro for the blog index."
+msgstr "Etiqueta, título e introducción para el índice del blog."
+
+msgctxt "Pattern description"
+msgid "Four key figures inside a wide glass panel."
+msgstr "Cuatro cifras clave dentro de un panel de cristal ancho."
+
+msgctxt "Pattern description"
+msgid "Four team members with role and a one line bio."
+msgstr "Cuatro miembros del equipo con su cargo y una biografía de una línea."
+
+msgctxt "Pattern description"
+msgid "Frequently asked questions built with the Details block."
+msgstr "Preguntas frecuentes construidas con el bloque Detalles."
+
+msgctxt "Pattern description"
+msgid "Headline and calls to action on the left, a glass card with key points on the right."
+msgstr "Titular y llamadas a la acción a la izquierda, una tarjeta de cristal con los puntos clave a la derecha."
+
+msgctxt "Pattern description"
+msgid "Logo, navigation and a call to action inside a glass pill that shrinks on scroll."
+msgstr "Logo, navegación y una llamada a la acción dentro de una píldora de cristal que se encoge al hacer scroll."
+
+msgctxt "Pattern description"
+msgid "Message, search and a way home for missing pages."
+msgstr "Mensaje, buscador y vuelta al inicio para páginas que no existen."
+
+msgctxt "Pattern description"
+msgid "Search, recent posts, categories and tags in glass panels."
+msgstr "Buscador, entradas recientes, categorías y etiquetas en paneles de cristal."
+
+msgctxt "Pattern description"
+msgid "Section heading followed by six glass cards in a responsive grid."
+msgstr "Encabezado de sección seguido de seis tarjetas de cristal en una rejilla adaptable."
+
+msgctxt "Pattern description"
+msgid "Three customer quotes in glass panels."
+msgstr "Tres citas de clientes en paneles de cristal."
+
+msgctxt "Pattern description"
+msgid "Three numbered steps in outlined glass columns."
+msgstr "Tres pasos numerados en columnas con contorno de cristal."
+
+msgctxt "Pattern description"
+msgid "Three plans in glass cards with the middle one highlighted."
+msgstr "Tres planes en tarjetas de cristal con el central destacado."
+
+msgctxt "Pattern title"
+msgid "404"
+msgstr "404"
+
+msgctxt "Pattern title"
+msgid "Blog heading"
+msgstr "Encabezado del blog"
+
+msgctxt "Pattern title"
+msgid "Call to action on aurora"
+msgstr "Llamada a la acción sobre aurora"
+
+msgctxt "Pattern title"
+msgid "Comments"
+msgstr "Comentarios"
+
+msgctxt "Pattern title"
+msgid "Contact with glass details card"
+msgstr "Contacto con tarjeta de datos de cristal"
+
+msgctxt "Pattern title"
+msgid "Features in glass cards"
+msgstr "Características en tarjetas de cristal"
+
+msgctxt "Pattern title"
+msgid "Footer"
+msgstr "Pie de página"
+
+msgctxt "Pattern title"
+msgid "Glass header"
+msgstr "Cabecera de cristal"
+
+msgctxt "Pattern title"
+msgid "Glass search form"
+msgstr "Buscador de cristal"
+
+msgctxt "Pattern title"
+msgid "Hero, centered on aurora"
+msgstr "Cabecera de página centrada sobre aurora"
+
+msgctxt "Pattern title"
+msgid "Hero, split with glass card"
+msgstr "Cabecera de página partida con tarjeta de cristal"
+
+msgctxt "Pattern title"
+msgid "How it works, three steps"
+msgstr "Cómo funciona en tres pasos"
+
+msgctxt "Pattern title"
+msgid "Minimal footer"
+msgstr "Pie mínimo"
+
+msgctxt "Pattern title"
+msgid "Minimal glass header"
+msgstr "Cabecera de cristal mínima"
+
+msgctxt "Pattern title"
+msgid "Numbers in a glass band"
+msgstr "Cifras en una banda de cristal"
+
+msgctxt "Pattern title"
+msgid "Posts in glass cards"
+msgstr "Entradas en tarjetas de cristal"
+
+msgctxt "Pattern title"
+msgid "Posts list"
+msgstr "Lista de entradas"
+
+msgctxt "Pattern title"
+msgid "Pricing, three plans"
+msgstr "Precios en tres planes"
+
+msgctxt "Pattern title"
+msgid "Questions in a glass accordion"
+msgstr "Preguntas en acordeón de cristal"
+
+msgctxt "Pattern title"
+msgid "Sidebar"
+msgstr "Barra lateral"
+
+msgctxt "Pattern title"
+msgid "Slider with section heading"
+msgstr "Carrusel con encabezado de sección"
+
+msgctxt "Pattern title"
+msgid "Team in glass cards"
+msgstr "Equipo en tarjetas de cristal"
+
+msgctxt "Pattern title"
+msgid "Testimonials in glass"
+msgstr "Testimonios en cristal"
+
+msgctxt "Pattern title"
+msgid "Trusted by"
+msgstr "Confían en nosotros"
+
+msgid "Patterns for every section"
+msgstr "Patrones para cada sección"
+
+msgid "Pause rotation"
+msgstr "Pausar la rotación"
+
+msgid "Permits and paperwork"
+msgstr "Licencias y trámites"
+
+msgid "Phone"
+msgstr "Teléfono"
+
+msgid "Pick them from the media library, one block per slide."
+msgstr "Elígelos en la biblioteca de medios, un bloque por diapositiva."
+
+msgid "Plain"
+msgstr "Sin viñetas"
+
+msgid "Previous slide"
+msgstr "Diapositiva anterior"
+
+msgid "Pricing"
+msgstr "Precios"
+
+msgid "Privacy"
+msgstr "Privacidad"
+
+msgid "Product"
+msgstr "Producto"
+
+msgid "Progress you can see every week"
+msgstr "Avances que ves cada semana"
+
+msgid "Project manager"
+msgstr "Jefa de proyecto"
+
+msgid "Projects delivered"
+msgstr "Proyectos entregados"
+
+msgid "Questions"
+msgstr "Preguntas"
+
+msgid "Readable everywhere"
+msgstr "Legible en todas partes"
+
+msgid "Ready when you are"
+msgstr "Cuando quieras, empezamos"
+
+msgid "Real words from real people do more than any claim you can make yourself."
+msgstr "Las palabras reales de personas reales hacen más que cualquier afirmación propia."
+
+msgid "Recent posts"
+msgstr "Entradas recientes"
+
+msgid "Reduced motion, reduced transparency and high contrast modes are all handled."
+msgstr "Contempla los modos de movimiento reducido, transparencia reducida y alto contraste."
+
+msgid "Replace these cards with the things that make your offer different."
+msgstr "Sustituye estas tarjetas por lo que hace diferente tu oferta."
+
+msgid "Request a quote"
+msgstr "Pedir presupuesto"
+
+msgid "Respectful of preferences"
+msgstr "Respeta las preferencias"
+
+msgid "Rotates on its own"
+msgstr "Rota solo"
+
+msgid "Say what you do, then show it"
+msgstr "Di lo que haces y luego demuéstralo"
+
+msgid "Scope, timing and price in writing, so there are no surprises later."
+msgstr "Alcance, plazos y precio por escrito, para que luego no haya sorpresas."
+
+msgid "Search"
+msgstr "Buscar"
+
+msgid "Search…"
+msgstr "Buscar…"
+
+msgid "See how it works"
+msgstr "Ver cómo funciona"
+
+msgid "Send a message"
+msgstr "Enviar un mensaje"
+
+msgctxt "Shadow name"
+msgid "Accent glow"
+msgstr "Resplandor de acento"
+
+msgctxt "Shadow name"
+msgid "Glass"
+msgstr "Cristal"
+
+msgctxt "Shadow name"
+msgid "Large"
+msgstr "Grande"
+
+msgctxt "Shadow name"
+msgid "Medium"
+msgstr "Mediana"
+
+msgctxt "Shadow name"
+msgid "Small"
+msgstr "Pequeña"
+
+msgid "Show your work in motion"
+msgstr "Enseña tu trabajo en movimiento"
+
+msgid "Simple plans, clear limits"
+msgstr "Planes sencillos, límites claros"
+
+msgid "Site supervisor"
+msgstr "Encargado de obra"
+
+msgid "Slide %1$d of %2$d"
+msgstr "Diapositiva %1$d de %2$d"
+
+msgid "Slides"
+msgstr "Diapositivas"
+
+msgid "Sofia P., community chair"
+msgstr "Sofía P., presidenta de la comunidad"
+
+msgctxt "Space size name"
+msgid "2XL"
+msgstr "2XL"
+
+msgctxt "Space size name"
+msgid "2XS"
+msgstr "2XS"
+
+msgctxt "Space size name"
+msgid "3XL"
+msgstr "3XL"
+
+msgctxt "Space size name"
+msgid "L"
+msgstr "L"
+
+msgctxt "Space size name"
+msgid "M"
+msgstr "M"
+
+msgctxt "Space size name"
+msgid "S"
+msgstr "S"
+
+msgctxt "Space size name"
+msgid "XL"
+msgstr "XL"
+
+msgctxt "Space size name"
+msgid "XS"
+msgstr "XS"
+
+msgid "Start rotation"
+msgstr "Iniciar la rotación"
+
+msgctxt "Style variation name"
+msgid "Light"
+msgstr "Claro"
+
+msgid "Swipe, click or use the arrow keys."
+msgstr "Desliza, haz clic o usa las flechas del teclado."
+
+msgid "Switch between the dark and light variations from the site editor in a single click."
+msgstr "Cambia entre la variación oscura y la clara desde el editor del sitio con un clic."
+
+msgid "Talk to us"
+msgstr "Habla con nosotros"
+
+msgid "Team"
+msgstr "Equipo"
+
+msgid "Technical lead"
+msgstr "Responsable técnico"
+
+msgid "Tell us about your project and get a clear answer within one working day."
+msgstr "Cuéntanos tu proyecto y recibe una respuesta clara en un día laborable."
+
+msgid "Tell us what you need"
+msgstr "Cuéntanos qué necesitas"
+
+msgctxt "Template part name"
+msgid "Footer"
+msgstr "Pie de página"
+
+msgctxt "Template part name"
+msgid "Footer (minimal)"
+msgstr "Pie de página (mínimo)"
+
+msgctxt "Template part name"
+msgid "Header"
+msgstr "Cabecera"
+
+msgctxt "Template part name"
+msgid "Header (minimal)"
+msgstr "Cabecera (mínima)"
+
+msgctxt "Template part name"
+msgid "Sidebar"
+msgstr "Barra lateral"
+
+msgid "Terms"
+msgstr "Condiciones"
+
+msgid "Testimonials"
+msgstr "Testimonios"
+
+msgid "The people you will work with"
+msgstr "Las personas con las que vas a trabajar"
+
+msgid "The price in the proposal is the price you pay, unless you ask for changes along the way."
+msgstr "El precio de la propuesta es el que pagas, salvo que pidas cambios por el camino."
+
+msgid "The result looks better than the plans. Our neighbours keep asking who did it."
+msgstr "El resultado ha quedado mejor que en los planos. Los vecinos no dejan de preguntar quién lo hizo."
+
+msgid "They explained every step and finished when they said they would. We would hire them again tomorrow."
+msgstr "Nos explicaron cada paso y terminaron cuando dijeron. Volveríamos a contratarles mañana mismo."
+
+msgid "This page slipped through the glass. Try a search or head back home."
+msgstr "Esta página se ha escurrido por el cristal. Prueba a buscar o vuelve al inicio."
+
+msgid "Three steps from first contact to done"
+msgstr "Tres pasos del primer contacto al trabajo terminado"
+
+msgid "Tint, blur and edge light are tuned together so text keeps its contrast on any background."
+msgstr "Tinte, desenfoque y brillo de borde se ajustan juntos para que el texto mantenga el contraste sobre cualquier fondo."
+
+msgid "Tinted glass"
+msgstr "Cristal tintado"
+
+msgid "Trusted by teams of every size"
+msgstr "Confían en nosotros equipos de todos los tamaños"
+
+msgid "Twenty years turning complicated projects into calm ones."
+msgstr "Veinte años convirtiendo proyectos complicados en proyectos tranquilos."
+
+msgid "Two moods, one system"
+msgstr "Dos ambientes, un sistema"
+
+msgid "Two year guarantee"
+msgstr "Dos años de garantía"
+
+msgid "We do the work"
+msgstr "Hacemos el trabajo"
+
+msgid "We work across the region. If you are further away, ask and we will tell you honestly."
+msgstr "Trabajamos en toda la región. Si estás más lejos, pregunta y te lo diremos con sinceridad."
+
+msgid "Weekly progress reports"
+msgstr "Informes de avance semanales"
+
+msgid "What clients say afterwards"
+msgstr "Lo que dicen los clientes después"
+
+msgid "What guarantee do you offer?"
+msgstr "¿Qué garantía ofrecéis?"
+
+msgid "What we are learning and building, written down as we go."
+msgstr "Lo que vamos aprendiendo y construyendo, contado sobre la marcha."
+
+msgid "What you get"
+msgstr "Qué obtienes"
+
+msgid "Which areas do you cover?"
+msgstr "¿En qué zonas trabajáis?"
+
+msgid "Wide and transparent at the top, a compact glass pill once you scroll."
+msgstr "Ancha y transparente arriba, una píldora de cristal compacta al hacer scroll."
+
+msgid "Write, call or visit. A real person answers, usually the same day."
+msgstr "Escribe, llama o ven a vernos. Te atiende una persona, normalmente el mismo día."
+
+msgid "Written proposal"
+msgstr "Propuesta por escrito"
+
+msgid "Years of experience"
+msgstr "Años de experiencia"
+
+msgid "Yes. We prepare and file what is needed and keep you informed of each approval."
+msgstr "Sí. Preparamos y presentamos lo necesario y te informamos de cada aprobación."
+
+msgid "You see progress as it happens and approve each stage before the next begins."
+msgstr "Ves el avance según ocurre y apruebas cada fase antes de empezar la siguiente."
+
+msgid "Yours to edit"
+msgstr "Tuyo para editar"
+
+msgctxt "block description"
+msgid "A carousel of images, videos or covers that rotates on its own, with glass arrows and dots."
+msgstr "Un carrusel de imágenes, vídeos o fondos que rota solo, con flechas y puntos de cristal."
+
+msgctxt "block description"
+msgid "A frosted glass container with adjustable blur and tint, an optional cursor spotlight and an optional whole-card link."
+msgstr "Un contenedor de cristal esmerilado con desenfoque y tinte ajustables, foco opcional que sigue al cursor y enlace opcional en toda la tarjeta."
+
+msgctxt "block description"
+msgid "A section with soft drifting orbs of colored light behind its content, so glass placed on top has something to refract."
+msgstr "Una sección con orbes suaves de luz de color tras el contenido, para que el cristal de encima tenga algo que refractar."
+
+msgctxt "block description"
+msgid "A sticky pill-shaped header that narrows and turns to glass as the page scrolls."
+msgstr "Una cabecera fija con forma de píldora que se estrecha y se vuelve de cristal al hacer scroll."
+
+msgctxt "block keyword"
+msgid "background"
+msgstr "fondo"
+
+msgctxt "block keyword"
+msgid "card"
+msgstr "tarjeta"
+
+msgctxt "block keyword"
+msgid "carousel"
+msgstr "carrusel"
+
+msgctxt "block keyword"
+msgid "container"
+msgstr "contenedor"
+
+msgctxt "block keyword"
+msgid "gallery"
+msgstr "galería"
+
+msgctxt "block keyword"
+msgid "glass"
+msgstr "cristal"
+
+msgctxt "block keyword"
+msgid "glow"
+msgstr "resplandor"
+
+msgctxt "block keyword"
+msgid "gradient"
+msgstr "degradado"
+
+msgctxt "block keyword"
+msgid "header"
+msgstr "cabecera"
+
+msgctxt "block keyword"
+msgid "hero"
+msgstr "portada"
+
+msgctxt "block keyword"
+msgid "navigation"
+msgstr "navegación"
+
+msgctxt "block keyword"
+msgid "panel"
+msgstr "panel"
+
+msgctxt "block keyword"
+msgid "section"
+msgstr "sección"
+
+msgctxt "block keyword"
+msgid "slider"
+msgstr "slider"
+
+msgctxt "block keyword"
+msgid "slideshow"
+msgstr "pase de diapositivas"
+
+msgctxt "block keyword"
+msgid "sticky"
+msgstr "fija"
+
+msgctxt "block keyword"
+msgid "video"
+msgstr "vídeo"
+
+msgctxt "block title"
+msgid "Aurora backdrop"
+msgstr "Fondo de aurora"
+
+msgctxt "block title"
+msgid "Glass card"
+msgstr "Tarjeta de cristal"
+
+msgctxt "block title"
+msgid "Glass header"
+msgstr "Cabecera de cristal"
+
+msgctxt "block title"
+msgid "Glass slider"
+msgstr "Carrusel de cristal"
+
+msgid "carousel"
+msgstr "carrusel"
+
+msgid "slide"
+msgstr "diapositiva"

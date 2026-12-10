@@ -1,0 +1,16 @@
+/*
+Theme Name: Lystral
+Theme URI: https://example.com/lystral
+Author: Lystral
+Description: A full site editing block theme built around liquid glass components: a shrinking glass header, glass cards, aurora backdrops and glass styles for the core blocks. Dark by default, with a light style variation.
+Requires at least: 6.7
+Tested up to: 6.8
+Requires PHP: 8.0
+Version: 1.0.0
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: lystral
+Tags: full-site-editing, block-patterns, block-styles, style-variations, wide-blocks, editor-style, custom-colors, custom-logo, custom-menu, featured-images, translation-ready, one-column, blog, portfolio
+*/
+
+/* Styles live in theme.json and assets/css. This file only carries the theme header. */

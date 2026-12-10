@@ -1,0 +1,20 @@
+/* core/social-links */
+
+.wp-block-social-links .wp-social-link {
+	transition: transform 0.25s var(--wp--custom--ease);
+}
+
+.wp-block-social-links.is-style-glass {
+	border-radius: var(--wp--custom--radius--pill);
+	padding: 0.35rem 0.6rem;
+	width: fit-content;
+}
+
+.wp-block-social-links.is-style-glass .wp-social-link {
+	background: transparent;
+	color: var(--wp--preset--color--contrast);
+}
+
+.wp-block-social-links.is-style-glass .wp-social-link:hover {
+	background: var(--wp--custom--glass--highlight);
+}

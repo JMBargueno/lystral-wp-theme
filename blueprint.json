@@ -8,6 +8,10 @@
 			"themeFolderName": "lystral"
 		},
 		{
+			"step": "activatePlugin",
+			"pluginPath": "lystral-sliders/lystral-sliders.php"
+		},
+		{
 			"step": "setSiteLanguage",
 			"language": "es_ES"
 		},

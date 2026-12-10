@@ -4,3 +4,4 @@ node_modules/
 .claude/
 demo/local/
 lystral/build/
+lystral-sliders/build/

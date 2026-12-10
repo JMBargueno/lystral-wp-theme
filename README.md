@@ -13,6 +13,7 @@ Everything is edited from the site editor. There is no page builder, no jQuery a
 - [Installation](#installation)
 - [What is included](#what-is-included)
 - [Blocks](#blocks)
+- [Lystral Sliders (companion plugin)](#lystral-sliders-companion-plugin)
 - [Glass styles for core blocks](#glass-styles-for-core-blocks)
 - [Templates, parts and patterns](#templates-parts-and-patterns)
 - [Customization](#customization)
@@ -68,7 +69,7 @@ npm install
 npm run build
 ```
 
-Then copy `lystral/` into `wp-content/themes/` and activate the theme.
+Then copy `lystral/` into `wp-content/themes/` and activate the theme. The optional [Lystral Sliders](#lystral-sliders-companion-plugin) plugin is the `lystral-sliders/` folder, built by the same command.
 
 ## What is included
 
@@ -145,6 +146,20 @@ Behavior:
 - While a video that is not looping is playing, the slider waits for it to finish.
 - The caption of an image or a video is shown as a glass chip on the slide.
 - Without JavaScript it is a strip that scrolls horizontally.
+
+## Lystral Sliders (companion plugin)
+
+`lystral-sliders/` is an optional plugin that adds a **Sliders** section to the admin, so photo sliders are managed in one place instead of inside each page.
+
+- **Sliders → Add slider**: give it a name, press **Add photos** and pick several photos at once from the Media Library. Drag them by the handle or the thumbnail, or use the arrows, to change the order; write a caption for each one if you want; remove the ones you no longer need. Publish it: drafts are not shown on the site.
+- **Saved slider block** (`lystral-sliders/slider`): choose one of the sliders and set autoplay, seconds on each slide, transition, shape, arrows and dots. The editor shows a live preview, and **Edit photos** in the toolbar opens the slider in a new tab.
+- **Shortcode**: `[lystral_slider id="123"]`, with optional `autoplay="0"`, `interval="8"`, `transition="fade"`, `ratio="4/3"` (or `auto`), `arrows="0"`, `dots="0"` and `align="wide"`. The slider's edit screen and the slider list show it ready to copy.
+
+When the Lystral theme is active, sliders render with the theme's [glass slider](#glass-slider-lystralslider): each photo is an Image block, and its caption is the glass chip. With any other theme they fall back to a strip of photos that scrolls horizontally, so content does not break when the theme changes.
+
+Changing the photos of a slider updates every page that shows it. Photos deleted from the Media Library drop out of the slider on their own.
+
+Install it like any plugin: upload `lystral-sliders.zip` (built with `npm run zip`) in **Plugins → Add New Plugin → Upload Plugin**, or copy the built `lystral-sliders/` folder into `wp-content/plugins/`. It requires WordPress 6.7 and PHP 8.0, and is translated into Spanish.
 
 ## Glass styles for core blocks
 
@@ -239,19 +254,20 @@ npm run build
 npm run playground
 ```
 
-`npm run playground` starts a throwaway WordPress at `http://127.0.0.1:9400` with [WordPress Playground](https://wordpress.github.io/wordpress-playground/), with no PHP or database to install. It mounts the theme, activates it, switches the site to Spanish and imports the content in `demo/`: a home page made of patterns, a page with every pattern, a kitchen sink of core blocks, and a few posts. Every start begins from scratch.
+`npm run playground` starts a throwaway WordPress at `http://127.0.0.1:9400` with [WordPress Playground](https://wordpress.github.io/wordpress-playground/), with no PHP or database to install. It mounts the theme and the Lystral Sliders plugin, activates them, switches the site to Spanish and imports the content in `demo/`: a home page made of patterns, a page with every pattern, a kitchen sink of core blocks, a few posts, and a "Saved slider" page that shows a demo slider through the block and the shortcode. Every start begins from scratch.
 
 | Command | What it does |
 |---|---|
-| `npm run build` | Builds the blocks in `src/blocks` into `lystral/build/blocks`. |
-| `npm run start` | Same, rebuilding on save. |
+| `npm run build` | Builds the theme's blocks (`src/blocks` into `lystral/build/blocks`) and the plugin's block (`src/lystral-sliders` into `lystral-sliders/build`). |
+| `npm run build:theme` / `npm run build:sliders` | Builds only one of the two. |
+| `npm run start` / `npm run start:sliders` | Rebuilds the theme's or the plugin's blocks on save. |
 | `npm run playground` | Starts the local demo WordPress. |
 | `npm run lint:js` | Lints the blocks' JavaScript. |
-| `npm run lint:css` | Lints the blocks' SCSS and the theme's CSS. |
-| `npm run i18n` | Regenerates `lystral/languages` from `i18n/es_ES.json`. |
+| `npm run lint:css` | Lints the blocks' SCSS and the theme's and plugin's CSS. |
+| `npm run i18n` | Regenerates `lystral/languages` and `lystral-sliders/languages` from `i18n/`. |
 | `npm run fonts` | Copies the variable fonts from `@fontsource` into `lystral/assets/fonts`. |
 | `npm run screenshots` | Retakes the screenshots in `docs/screenshots` (with the demo running). |
-| `npm run zip` | Produces `lystral.zip`, ready to upload to WordPress. |
+| `npm run zip` | Produces `lystral.zip` and `lystral-sliders.zip`, ready to upload to WordPress. |
 
 To cut a release: `npm run build`, `npm run i18n` and `npm run zip`, in that order.
 
@@ -264,6 +280,8 @@ The `demo/local/` folder is ignored by git. If `demo/local/setup.php` exists, th
 The source is in English and the text domain is `lystral`. The Spanish translation is kept in a single file, `i18n/es_ES.json`, keyed by the original text (or `context|text` when a string has context).
 
 `npm run i18n` scans the theme, reports untranslated strings, and writes the `.po`, `.mo`, `.l10n.php` and the JSON files the block editor loads into `lystral/languages`. To add another language, create `i18n/<locale>.json` with the same keys.
+
+The plugin works the same way with the text domain `lystral-sliders`: its translations are in `i18n/lystral-sliders/<locale>.json` and are written to `lystral-sliders/languages`.
 
 ## Repository layout
 
@@ -279,10 +297,16 @@ lystral/                 The installable theme
 ├─ patterns/             PHP patterns with translatable copy
 ├─ styles/               Style variations (light.json)
 └─ languages/            Generated translations
+lystral-sliders/         The companion plugin
+├─ lystral-sliders.php   Plugin header, loads inc/*
+├─ inc/                  Sliders post type, admin screen, rendering, block and shortcode
+├─ assets/               Admin screen script and styles, fallback styles
+└─ languages/            Generated translations
 src/blocks/              Sources of the theme's own blocks
+src/lystral-sliders/     Source of the plugin's Saved slider block
 src/shared/              Utilities shared between blocks
 demo/                    Content for the local demo
-i18n/                    Translation sources
+i18n/                    Translation sources (the plugin's in i18n/lystral-sliders/)
 scripts/                 Fonts, translations, screenshots and packaging
 docs/screenshots/        The screenshots in this README
 blueprint.json           WordPress Playground blueprint

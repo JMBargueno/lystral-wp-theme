@@ -1,0 +1,141 @@
+msgid ""
+msgstr "Project-Id-Version: Lystral Sliders
+Language: es_ES
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+Plural-Forms: nplurals=2; plural=(n != 1);
+"
+
+msgid "%d photos"
+msgstr "%d fotos"
+
+msgid "1 photo"
+msgstr "1 foto"
+
+msgid "Add photos"
+msgstr "Añadir fotos"
+
+msgid "Add photos to the slider"
+msgstr "Añadir fotos al slider"
+
+msgid "Add slider"
+msgstr "Añadir slider"
+
+msgid "Add to slider"
+msgstr "Añadir al slider"
+
+msgid "All sliders"
+msgstr "Todos los sliders"
+
+msgid "Caption (optional)"
+msgstr "Pie de foto (opcional)"
+
+msgid "Drafts are not shown on the site. Publish the slider to show it."
+msgstr "Los borradores no se muestran en la web. Publica el slider para mostrarlo."
+
+msgid "Drag to reorder"
+msgstr "Arrastra para reordenar"
+
+msgid "Edit slider"
+msgstr "Editar slider"
+
+msgid "How to show it"
+msgstr "Cómo mostrarlo"
+
+msgid "In the editor, add the \"Saved slider\" block and choose this slider."
+msgstr "En el editor, añade el bloque «Slider guardado» y elige este slider."
+
+msgid "Lystral Sliders"
+msgstr "Lystral Sliders"
+
+msgid "Manage photo sliders from their own admin screen and show them anywhere with a block or a shortcode. Uses the Lystral theme's glass slider when the theme is active."
+msgstr "Gestiona sliders de fotos desde su propia sección del escritorio y muéstralos donde quieras con un bloque o un shortcode. Usa el slider de cristal del tema Lystral cuando el tema está activo."
+
+msgid "Move down"
+msgstr "Bajar"
+
+msgid "Move up"
+msgstr "Subir"
+
+msgid "New slider"
+msgstr "Nuevo slider"
+
+msgid "No sliders found in Trash."
+msgstr "No hay sliders en la papelera."
+
+msgid "No sliders found."
+msgstr "No se han encontrado sliders."
+
+msgid "Or paste this shortcode:"
+msgstr "O pega este shortcode:"
+
+msgid "Photos"
+msgstr "Fotos"
+
+msgid "Pick several photos at once from the Media Library. Drag them, or use the arrows, to change the order. The first photo is the one shown first."
+msgstr "Elige varias fotos a la vez de la biblioteca de medios. Arrástralas, o usa las flechas, para cambiar el orden. La primera foto es la que se muestra primero."
+
+msgid "Preview"
+msgstr "Vista previa"
+
+msgid "Remove from slider"
+msgstr "Quitar del slider"
+
+msgid "Save the slider to get its shortcode."
+msgstr "Guarda el slider para obtener su shortcode."
+
+msgid "Search sliders"
+msgstr "Buscar sliders"
+
+msgid "Shortcode"
+msgstr "Shortcode"
+
+msgid "Slider"
+msgstr "Slider"
+
+msgid "Slider draft updated."
+msgstr "Borrador del slider actualizado."
+
+msgid "Slider saved."
+msgstr "Slider guardado."
+
+msgid "Slider submitted."
+msgstr "Slider enviado."
+
+msgid "Slider updated."
+msgstr "Slider actualizado."
+
+msgid "Sliders"
+msgstr "Sliders"
+
+msgid "This slider has no photos yet."
+msgstr "Este slider todavía no tiene fotos."
+
+msgctxt "block description"
+msgid "Shows one of the sliders managed in the Sliders section of the admin."
+msgstr "Muestra uno de los sliders que se gestionan en la sección Sliders del escritorio."
+
+msgctxt "block keyword"
+msgid "carousel"
+msgstr "carrusel"
+
+msgctxt "block keyword"
+msgid "gallery"
+msgstr "galería"
+
+msgctxt "block keyword"
+msgid "photos"
+msgstr "fotos"
+
+msgctxt "block keyword"
+msgid "slider"
+msgstr "slider"
+
+msgctxt "block keyword"
+msgid "slideshow"
+msgstr "pase de diapositivas"
+
+msgctxt "block title"
+msgid "Saved slider"
+msgstr "Slider guardado"

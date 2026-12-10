@@ -78,6 +78,104 @@ wp_insert_comment(
 	)
 );
 
+// A saved slider for the Lystral Sliders plugin. The demo has no photos, so it draws a few
+// gradients with GD and adds them to the Media Library.
+if ( post_type_exists( 'lystral_slider' ) && function_exists( 'imagecreatetruecolor' ) ) {
+	require_once ABSPATH . 'wp-admin/includes/image.php';
+	require_once ABSPATH . 'wp-admin/includes/media.php';
+
+	$uploads = wp_upload_dir();
+	$colors  = array(
+		'Dawn'    => array( array( 255, 154, 98 ), array( 116, 64, 196 ) ),
+		'Lagoon'  => array( array( 46, 196, 182 ), array( 23, 52, 120 ) ),
+		'Ember'   => array( array( 230, 184, 102 ), array( 120, 30, 40 ) ),
+		'Glacier' => array( array( 190, 220, 255 ), array( 60, 80, 150 ) ),
+	);
+	$slides  = array();
+
+	foreach ( $colors as $name => $pair ) {
+		$image = imagecreatetruecolor( 1600, 900 );
+
+		for ( $x = 0; $x < 1600; $x++ ) {
+			$t     = $x / 1599;
+			$color = imagecolorallocate(
+				$image,
+				(int) ( $pair[0][0] + ( $pair[1][0] - $pair[0][0] ) * $t ),
+				(int) ( $pair[0][1] + ( $pair[1][1] - $pair[0][1] ) * $t ),
+				(int) ( $pair[0][2] + ( $pair[1][2] - $pair[0][2] ) * $t )
+			);
+			imageline( $image, $x, 0, $x, 899, $color );
+		}
+
+		$file = $uploads['path'] . '/demo-' . strtolower( $name ) . '.jpg';
+		imagejpeg( $image, $file, 85 );
+		imagedestroy( $image );
+
+		$attachment = wp_insert_attachment(
+			array(
+				'post_title'     => $name,
+				'post_mime_type' => 'image/jpeg',
+				'post_status'    => 'inherit',
+			),
+			$file
+		);
+		wp_update_attachment_metadata( $attachment, wp_generate_attachment_metadata( $attachment, $file ) );
+		update_post_meta( $attachment, '_wp_attachment_image_alt', "$name gradient" );
+
+		$slides[] = array(
+			'id'      => $attachment,
+			'caption' => $name,
+		);
+	}
+
+	// A short generated clip, shown second, that plays on its own.
+	$clip = $uploads['path'] . '/demo-video.mp4';
+
+	if ( copy( __DIR__ . '/media/demo-video.mp4', $clip ) ) {
+		$video = wp_insert_attachment(
+			array(
+				'post_title'     => 'Moving gradient',
+				'post_mime_type' => 'video/mp4',
+				'post_status'    => 'inherit',
+			),
+			$clip
+		);
+		wp_update_attachment_metadata( $video, wp_generate_attachment_metadata( $video, $clip ) );
+
+		array_splice(
+			$slides,
+			1,
+			0,
+			array(
+				array(
+					'id'      => $video,
+					'caption' => 'Video',
+					'play'    => 'autoplay',
+				),
+			)
+		);
+	}
+
+	$slider = wp_insert_post(
+		array(
+			'post_type'   => 'lystral_slider',
+			'post_status' => 'publish',
+			'post_title'  => 'Demo slider',
+		)
+	);
+	update_post_meta( $slider, '_lystral_slides', $slides );
+
+	wp_insert_post(
+		array(
+			'post_type'    => 'page',
+			'post_status'  => 'publish',
+			'post_name'    => 'saved-slider',
+			'post_title'   => 'Saved slider',
+			'post_content' => "<!-- wp:paragraph -->\n<p>The block:</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:lystral-sliders/slider {\"sliderId\":$slider,\"align\":\"wide\"} /-->\n\n<!-- wp:paragraph -->\n<p>The shortcode, with a fade and a square shape:</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:shortcode -->\n[lystral_slider id=\"$slider\" transition=\"fade\" ratio=\"1/1\"]\n<!-- /wp:shortcode -->",
+		)
+	);
+}
+
 // Optional private pages that are not part of the repository.
 if ( file_exists( "$demo/local/setup.php" ) ) {
 	require "$demo/local/setup.php";

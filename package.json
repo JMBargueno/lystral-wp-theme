@@ -5,12 +5,15 @@
   "description": "Lystral: tema de bloques de WordPress con componentes liquid glass.",
   "license": "GPL-2.0-or-later",
   "scripts": {
-    "build": "wp-scripts build --webpack-src-dir=src/blocks --output-path=lystral/build/blocks",
+    "build": "npm run build:theme && npm run build:sliders",
+    "build:theme": "wp-scripts build --webpack-src-dir=src/blocks --output-path=lystral/build/blocks",
+    "build:sliders": "wp-scripts build --webpack-src-dir=src/lystral-sliders --output-path=lystral-sliders/build",
     "start": "wp-scripts start --webpack-src-dir=src/blocks --output-path=lystral/build/blocks",
+    "start:sliders": "wp-scripts start --webpack-src-dir=src/lystral-sliders --output-path=lystral-sliders/build",
     "fonts": "node scripts/copy-fonts.mjs",
     "lint:js": "wp-scripts lint-js src",
-    "lint:css": "wp-scripts lint-style \"src/**/*.scss\" \"lystral/assets/css/**/*.css\"",
-    "playground": "wp-playground-cli server --port=9400 --login --define WP_DEVELOPMENT_MODE theme --mount=./lystral:/wordpress/wp-content/themes/lystral --mount=./demo:/wordpress/wp-content/demo --mount=./demo/mu-plugins:/wordpress/wp-content/mu-plugins --blueprint=blueprint.json",
+    "lint:css": "wp-scripts lint-style \"src/**/*.scss\" \"lystral/assets/css/**/*.css\" \"lystral-sliders/assets/**/*.css\"",
+    "playground": "wp-playground-cli server --port=9400 --login --define WP_DEVELOPMENT_MODE theme --mount=./lystral:/wordpress/wp-content/themes/lystral --mount=./lystral-sliders:/wordpress/wp-content/plugins/lystral-sliders --mount=./demo:/wordpress/wp-content/demo --mount=./demo/mu-plugins:/wordpress/wp-content/mu-plugins --blueprint=blueprint.json",
     "zip": "node scripts/zip.mjs",
     "i18n": "node scripts/i18n.mjs",
     "screenshots": "node scripts/screenshots.mjs"

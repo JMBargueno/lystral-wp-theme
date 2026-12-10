@@ -1,237 +1,237 @@
 # Lystral
 
-Tema de bloques para WordPress construido alrededor de componentes *liquid glass*: una cabecera que se convierte en píldora de cristal al hacer scroll, tarjetas esmeriladas, fondos de aurora, un carrusel y estilos de cristal para los bloques nativos. Oscuro por defecto, con una variación clara.
+A WordPress block theme built around *liquid glass* components: a header that turns into a glass pill as you scroll, frosted cards, aurora backdrops, a slider, and glass styles for the core blocks. Dark by default, with a light variation.
 
-Todo se edita desde el editor del sitio. No hay maquetador, ni jQuery, ni opciones en el Personalizador.
+Everything is edited from the site editor. There is no page builder, no jQuery and no Customizer options.
 
-![Portada de la demo con el tema oscuro](docs/screenshots/home-hero.jpg)
+![Demo home page in the dark theme](docs/screenshots/home-hero.jpg)
 
-## Contenido
+## Contents
 
-- [Capturas](#capturas)
-- [Requisitos](#requisitos)
-- [Instalación](#instalación)
-- [Qué incluye](#qué-incluye)
-- [Bloques propios](#bloques-propios)
-- [Estilos de cristal para bloques nativos](#estilos-de-cristal-para-bloques-nativos)
-- [Plantillas, partes y patrones](#plantillas-partes-y-patrones)
-- [Personalización](#personalización)
-- [Accesibilidad y compatibilidad](#accesibilidad-y-compatibilidad)
-- [Desarrollo](#desarrollo)
-- [Traducciones](#traducciones)
-- [Estructura del repositorio](#estructura-del-repositorio)
-- [Limitaciones conocidas](#limitaciones-conocidas)
-- [Licencia](#licencia)
+- [Screenshots](#screenshots)
+- [Requirements](#requirements)
+- [Installation](#installation)
+- [What is included](#what-is-included)
+- [Blocks](#blocks)
+- [Glass styles for core blocks](#glass-styles-for-core-blocks)
+- [Templates, parts and patterns](#templates-parts-and-patterns)
+- [Customization](#customization)
+- [Accessibility and browser support](#accessibility-and-browser-support)
+- [Development](#development)
+- [Translations](#translations)
+- [Repository layout](#repository-layout)
+- [Known limitations](#known-limitations)
+- [License](#license)
 
-## Capturas
+## Screenshots
 
-Todas salen de la demo local del repositorio (`npm run playground`) y se regeneran con `npm run screenshots`.
+All of them come from the local demo in this repository (`npm run playground`) and are regenerated with `npm run screenshots`. The demo runs in Spanish to show the bundled translation, which is why the interface text is in Spanish.
 
 | | |
 |---|---|
-| ![Cabecera encogida en píldora de cristal](docs/screenshots/glass-cards.jpg) **Cabecera al hacer scroll.** Se estrecha y pasa a cristal. | ![Variación clara](docs/screenshots/light-hero.jpg) **Variación clara.** Mismos componentes, otros tokens. |
-| ![Carrusel de cristal](docs/screenshots/slider.jpg) **Carrusel de cristal.** Flechas, puntos y pausa. | ![Estilos de cristal en bloques nativos](docs/screenshots/core-blocks.jpg) **Bloques nativos.** Botones, columnas y tarjetas con estilo de cristal. |
-| ![Testimonios en paneles de cristal](docs/screenshots/testimonials.jpg) **Testimonios.** Bloque Cita con estilo Cristal. | ![Preguntas frecuentes](docs/screenshots/faq.jpg) **Preguntas.** Bloque Detalles con estilo Cristal. |
-| ![Llamada a la acción y pie](docs/screenshots/cta-footer.jpg) **Llamada a la acción y pie.** | ![Variación clara, tarjetas](docs/screenshots/light-glass-cards.jpg) **Variación clara al hacer scroll.** |
+| ![Header shrunk into a glass pill](docs/screenshots/glass-cards.jpg) **Header on scroll.** It narrows and turns to glass. | ![Light variation](docs/screenshots/light-hero.jpg) **Light variation.** Same components, different tokens. |
+| ![Glass slider](docs/screenshots/slider.jpg) **Glass slider.** Arrows, dots and a pause button. | ![Glass styles on core blocks](docs/screenshots/core-blocks.jpg) **Core blocks.** Buttons, columns and cards with glass styles. |
+| ![Testimonials in glass panels](docs/screenshots/testimonials.jpg) **Testimonials.** The Quote block with the Glass style. | ![Frequently asked questions](docs/screenshots/faq.jpg) **Questions.** The Details block with the Glass style. |
+| ![Call to action and footer](docs/screenshots/cta-footer.jpg) **Call to action and footer.** | ![Light variation, cards](docs/screenshots/light-glass-cards.jpg) **Light variation on scroll.** |
 
-El editor muestra el mismo cristal que el sitio, con los ajustes de cada bloque en el panel lateral:
+The editor shows the same glass as the site, with each block's settings in the sidebar:
 
-![Editor de bloques con la tarjeta de cristal seleccionada](docs/screenshots/editor.jpg)
+![Block editor with the Glass card block selected](docs/screenshots/editor.jpg)
 
-En móvil:
+On mobile:
 
 <p>
-  <img src="docs/screenshots/mobile.jpg" alt="Portada en móvil" width="300">
-  <img src="docs/screenshots/mobile-menu.jpg" alt="Menú móvil abierto" width="300">
+  <img src="docs/screenshots/mobile.jpg" alt="Home page on mobile" width="300">
+  <img src="docs/screenshots/mobile-menu.jpg" alt="Mobile menu open" width="300">
 </p>
 
-## Requisitos
+## Requirements
 
-- WordPress 6.7 o superior.
-- PHP 8.0 o superior.
-- Para desarrollar: Node.js 20 o superior.
+- WordPress 6.7 or later.
+- PHP 8.0 or later.
+- For development: Node.js 20 or later.
 
-## Instalación
+## Installation
 
-### Desde un zip
+### From a zip
 
-1. Descarga `lystral.zip` de la sección *Releases* del repositorio, o genéralo tú con `npm run zip` (ver [Desarrollo](#desarrollo)).
-2. En WordPress ve a **Apariencia → Temas → Añadir tema → Subir tema** y sube el zip.
-3. Activa **Lystral**.
+1. Download `lystral.zip` from the repository's [Releases](https://github.com/JMBargueno/lystral-wp-theme/releases), or build it yourself with `npm run zip` (see [Development](#development)).
+2. In WordPress go to **Appearance → Themes → Add New Theme → Upload Theme** and upload the zip.
+3. Activate **Lystral**.
 
-### Desde el código
+### From source
 
-El tema instalable es la carpeta `lystral/`. La carpeta `lystral/build/` no está en el repositorio, así que hay que compilar antes de copiarla:
+The installable theme is the `lystral/` folder. `lystral/build/` is not in the repository, so build before copying it:
 
 ```bash
 npm install
 npm run build
 ```
 
-Después copia `lystral/` a `wp-content/themes/` y activa el tema.
+Then copy `lystral/` into `wp-content/themes/` and activate the theme.
 
-## Qué incluye
+## What is included
 
-- **`theme.json` v3 completo**: paleta, degradados, duotonos, tipografía fluida, escala de espaciado, sombras y estilos para elementos y bloques nativos.
-- **Cuatro bloques propios**: Cabecera de cristal, Tarjeta de cristal, Fondo de aurora y Carrusel de cristal.
-- **Estilos de cristal** para 24 bloques nativos, seleccionables desde el panel *Estilos* de cada bloque.
-- **11 plantillas, 5 partes de plantilla y 24 patrones.**
-- **Variación de estilo clara**, además de la oscura por defecto.
-- **Fuentes locales**: Outfit para titulares y Manrope para texto, variables y servidas desde el propio tema. No se carga nada de terceros.
-- **Traducción al español** (`es_ES`) de todas las cadenas, incluidos los controles de los bloques en el editor.
+- **A complete `theme.json` v3**: palette, gradients, duotones, fluid typography, a spacing scale, shadows, and styles for elements and core blocks.
+- **Four blocks of its own**: Glass header, Glass card, Aurora backdrop and Glass slider.
+- **Glass styles** for 24 core blocks, picked from each block's *Styles* panel.
+- **11 templates, 5 template parts and 24 patterns.**
+- **A light style variation** next to the default dark one.
+- **Local fonts**: Outfit for headings and Manrope for text, both variable and served by the theme. Nothing is loaded from third parties.
+- **A Spanish translation** (`es_ES`) of every string, including the block controls in the editor.
 
-## Bloques propios
+## Blocks
 
-Aparecen en el insertador dentro de la categoría **Lystral**.
+They appear in the inserter under the **Lystral** category.
 
-### Cabecera de cristal (`lystral/glass-header`)
+### Glass header (`lystral/glass-header`)
 
-Contenedor para el logo, la navegación y los botones. Arriba del todo es ancho y transparente; al hacer scroll se estrecha en una píldora de cristal. En móvil, el menú se abre a pantalla completa sobre un panel de cristal.
+A container for the logo, the navigation and buttons. At the very top of the page it is wide and transparent; once you scroll it narrows into a glass pill. On mobile the menu opens full screen on a glass panel.
 
-| Ajuste | Qué hace | Por defecto |
+| Setting | What it does | Default |
 |---|---|---|
-| Encoger al hacer scroll | Activa el paso de barra ancha a píldora | Sí |
-| Ancho al inicio | Ancho máximo de la barra arriba del todo | 1280 px |
-| Ancho de la píldora | Ancho una vez encogida | 980 px |
-| Distancia al borde superior | Separación respecto al borde de la ventana | 12 px |
-| Desenfoque | Intensidad del desenfoque del cristal | 14 px |
+| Shrink on scroll | Turns the wide bar into a pill once the page scrolls | On |
+| Width at the top | Maximum width of the bar at the top of the page | 1280 px |
+| Glass pill width | Width once it has shrunk | 980 px |
+| Distance from the top | Gap between the bar and the top of the window | 12 px |
+| Blur | Strength of the glass blur | 14 px |
 
-Se queda fija tanto dentro de la parte de plantilla *Cabecera* como colocada directamente en el contenido de una página (útil con la plantilla *Página en blanco*). Si va justo antes de un bloque Fondo, flota sobre él en lugar de empujarlo, de modo que un Fondo con alto `100vh` ocupa la pantalla entera.
+It sticks both inside the *Header* template part and when placed straight into a page's content (useful with the *Blank page* template). Right before a Cover block it floats over the cover instead of pushing it down, so a cover with a height of `100vh` fills the screen exactly.
 
-Sin JavaScript la cabecera se muestra siempre en su estado de cristal.
+Without JavaScript the header always shows in its glass state.
 
-### Tarjeta de cristal (`lystral/glass-card`)
+### Glass card (`lystral/glass-card`)
 
-Contenedor esmerilado para cualquier bloque.
+A frosted container for any block.
 
-| Ajuste | Qué hace | Por defecto |
+| Setting | What it does | Default |
 |---|---|---|
-| Desenfoque | Intensidad del desenfoque | 16 px |
-| Tinte e intensidad del tinte | Tiñe el cristal con un color de la paleta o uno libre | Sin tinte |
-| Foco que sigue al cursor | Una luz suave sigue al puntero sobre la tarjeta | No |
-| Elevar al pasar el cursor | La tarjeta sube ligeramente | No |
-| Enlace de la tarjeta | Hace clicable toda la tarjeta, con etiqueta accesible y opción de abrir en pestaña nueva | Sin enlace |
+| Blur | Strength of the blur | 16 px |
+| Glass tint and tint strength | Tints the glass with a palette color or a custom one | No tint |
+| Cursor spotlight | A soft light follows the pointer across the card | Off |
+| Lift on hover | The card rises slightly | Off |
+| Card link | Makes the whole card clickable, with an accessible label and an option to open in a new tab | No link |
 
-Admite además color de texto y de enlaces, tipografía, relleno, margen, alto mínimo, radio del borde y alineación ancha o completa.
+It also supports text and link color, typography, padding, margin, minimum height, border radius, and wide or full alignment.
 
-### Fondo de aurora (`lystral/aurora`)
+### Aurora backdrop (`lystral/aurora`)
 
-Sección con orbes de luz difuminados que se mueven despacio por detrás del contenido. El cristal necesita algo que refractar, y este bloque se lo da.
+A section with blurred orbs of light drifting slowly behind its content. Glass needs something to refract, and this block provides it.
 
-| Ajuste | Qué hace | Por defecto |
+| Setting | What it does | Default |
 |---|---|---|
-| Colores de la aurora | Color de cada una de las tres luces | Los tres acentos de la paleta |
-| Intensidad | Opacidad de los orbes | 55 % |
-| Animar | Deriva lenta de los orbes | Sí |
-| Fijar a la ventana | Las luces no se desplazan con la página | No |
+| Aurora colors | The color of each of the three lights | The three accent colors of the palette |
+| Intensity | Opacity of the lights | 55% |
+| Animate | Slow drift of the lights | On |
+| Fix to the viewport | The lights stay put while the page scrolls | Off |
 
-### Carrusel de cristal (`lystral/slider`)
+### Glass slider (`lystral/slider`)
 
-Carrusel en el que cada diapositiva es un bloque normal: Imagen, Vídeo, Fondo o Grupo. Se añaden con el botón **Añadir diapositiva** de la barra del bloque y se recorren en el editor con las flechas de esa misma barra.
+A carousel where every slide is a regular block: Image, Video, Cover or Group. Add slides with the **Add slide** button in the block toolbar, and move between them in the editor with the arrows in that same toolbar.
 
-| Ajuste | Qué hace | Por defecto |
+| Setting | What it does | Default |
 |---|---|---|
-| Rotar automáticamente | Pasa de diapositiva solo | Sí |
-| Segundos en cada diapositiva | Entre 2 y 15 | 5 |
-| Transición | Deslizar o fundido | Deslizar |
-| Forma | 16:9, 21:9, 3:2, 4:3, 1:1, 4:5 o seguir el alto del contenido | 16:9 |
-| Mostrar flechas / Mostrar puntos | Controles de cristal sobre el carrusel | Sí |
-| Nombre accesible | Texto que leen los lectores de pantalla | «Diapositivas» |
+| Rotate automatically | Advances to the next slide on its own | On |
+| Seconds on each slide | From 2 to 15 | 5 |
+| Transition | Slide or fade | Slide |
+| Shape | 16:9, 21:9, 3:2, 4:3, 1:1, 4:5, or follow the content height | 16:9 |
+| Show arrows / Show dots | Glass controls on top of the slider | On |
+| Accessible name | Text read by screen readers | "Slides" |
 
-Comportamiento:
+Behavior:
 
-- Se maneja con flechas, puntos, deslizando con el dedo y con las teclas de flecha.
-- La rotación se detiene al pasar el ratón, al enfocar con el teclado, cuando el carrusel no está en pantalla y para quien prefiere movimiento reducido. Incluye un botón de pausa.
-- Mientras se reproduce un vídeo que no está en bucle, el carrusel espera a que termine.
-- El pie de foto de una imagen o un vídeo se muestra como etiqueta de cristal sobre la diapositiva.
-- Sin JavaScript queda como una tira que se desplaza en horizontal.
+- It is driven by arrows, dots, swiping and the arrow keys.
+- Rotation stops on hover, on keyboard focus, when the slider is off screen, and for visitors who prefer reduced motion. It includes a pause button.
+- While a video that is not looping is playing, the slider waits for it to finish.
+- The caption of an image or a video is shown as a glass chip on the slide.
+- Without JavaScript it is a strip that scrolls horizontally.
 
-## Estilos de cristal para bloques nativos
+## Glass styles for core blocks
 
-Se eligen en el panel **Estilos** del bloque.
+Pick them in the block's **Styles** panel.
 
-| Estilo | Bloques |
+| Style | Blocks |
 |---|---|
-| **Cristal** | Grupo, Columnas, Columna, Botón, Navegación, Cita, Cita destacada, Detalles, Tabla, Buscar, Medios y texto, Iconos sociales, Código, Preformateado, Lista, Paginación de consulta |
-| **Cristal tintado** | Grupo, Columna, Botón |
-| **Contorno de cristal** | Grupo, Columna |
-| **Panel de cristal** | Fondo |
-| **Marco de cristal** | Imagen |
-| **Tarjetas de cristal** | Plantilla de entradas |
-| **Píldoras de cristal** | Nube de etiquetas, Términos de la entrada |
-| **Píldora de cristal** | Párrafo |
-| **Texto degradado** | Encabezado |
-| **Marcas de verificación**, **Sin viñetas** | Lista |
-| **Resplandor** | Separador |
+| **Glass** | Group, Columns, Column, Button, Navigation, Quote, Pullquote, Details, Table, Search, Media & Text, Social Icons, Code, Preformatted, List, Query Pagination |
+| **Tinted glass** | Group, Column, Button |
+| **Glass outline** | Group, Column |
+| **Glass panel** | Cover |
+| **Glass frame** | Image |
+| **Glass cards** | Post Template |
+| **Glass pills** | Tag Cloud, Post Terms |
+| **Glass pill** | Paragraph |
+| **Gradient text** | Heading |
+| **Checkmarks**, **Plain** | List |
+| **Glow** | Separator |
 
-El CSS de cada bloque nativo vive en su propio archivo y solo se carga en las páginas donde ese bloque aparece.
+Each core block's CSS lives in its own file and is only loaded on pages where that block appears.
 
-## Plantillas, partes y patrones
+## Templates, parts and patterns
 
-**Plantillas**
+**Templates**
 
-| Plantilla | Uso |
+| Template | Use |
 |---|---|
-| `index`, `home`, `archive`, `search`, `404` | Listados, blog, búsqueda y página no encontrada |
-| `page`, `single` | Página y entrada estándar |
-| `single-with-sidebar` | Entrada con barra lateral |
-| `page-no-title` | Página sin título visible |
-| `page-landing` | Lienzo a todo el ancho con cabecera y pie, para páginas de aterrizaje |
-| `page-blank` | Sin cabecera ni pie; la página lo trae todo |
+| `index`, `home`, `archive`, `search`, `404` | Listings, blog, search and not found |
+| `page`, `single` | Standard page and post |
+| `single-with-sidebar` | Post with a sidebar |
+| `page-no-title` | Page without a visible title |
+| `page-landing` | Full-width canvas with header and footer, for landing pages |
+| `page-blank` | No header or footer; the page brings everything |
 
-No hay `front-page.html` a propósito: así la portada es la página que elijas en **Ajustes → Lectura**, con la plantilla que prefieras.
+There is no `front-page.html` on purpose: the front page is whichever page you choose in **Settings → Reading**, with the template you prefer.
 
-**Partes de plantilla**: `header`, `header-minimal`, `footer`, `footer-minimal`, `sidebar`.
+**Template parts**: `header`, `header-minimal`, `footer`, `footer-minimal`, `sidebar`.
 
-**Patrones** (categorías *Lystral*, *Lystral: cabeceras de página*, *Lystral: secciones* y *Lystral: entradas*):
+**Patterns** (categories *Lystral*, *Lystral: heroes*, *Lystral: sections* and *Lystral: posts*):
 
-- Cabeceras de página: centrada y partida con tarjeta de cristal.
-- Secciones: logotipos, características, pasos, cifras, carrusel, testimonios, precios, preguntas, llamada a la acción, contacto y equipo.
-- Entradas: rejilla, lista, encabezado del blog, comentarios y formulario de búsqueda.
-- Estructura: cabecera, cabecera mínima, pie, pie mínimo, barra lateral y 404.
+- Heroes: centered, and split with a glass card.
+- Sections: logos, features, steps, stats, slider, testimonials, pricing, questions, call to action, contact and team.
+- Posts: grid, list, blog heading, comments and search form.
+- Structure: header, minimal header, footer, minimal footer, sidebar and 404.
 
-Los textos de los patrones son de relleno, pensados para sustituirlos.
+Pattern copy is placeholder text, meant to be replaced.
 
-## Personalización
+## Customization
 
-### Desde el editor
+### From the editor
 
-En **Apariencia → Editor → Estilos** se cambian la paleta, la tipografía y el espaciado, y se elige entre la variación oscura y la clara. Cambiar los colores `accent`, `accent-2` y `accent-3` basta para darle al tema otra identidad: botones, enlaces, degradados y auroras salen de ellos.
+**Appearance → Editor → Styles** is where you change the palette, typography and spacing, and switch between the dark and light variations. Changing the `accent`, `accent-2` and `accent-3` colors is enough to give the theme a different identity: buttons, links, gradients and auroras all derive from them.
 
-### Tokens del cristal
+### Glass tokens
 
-Todo el cristal sale de `settings.custom.glass` en `lystral/theme.json`, expuesto como variables CSS `--wp--custom--glass--*`:
+All the glass comes from `settings.custom.glass` in `lystral/theme.json`, exposed as the CSS variables `--wp--custom--glass--*`:
 
-| Token | Qué controla |
+| Token | What it controls |
 |---|---|
-| `fill` | Relleno del cristal (degradado translúcido) |
-| `tint` | Tinte de base |
-| `edge` | Color del borde de los elementos pequeños |
-| `border` | Degradado del borde de 1 px de los paneles |
-| `sheen` | Brillo superior |
-| `shadow` | Sombra exterior y brillos interiores |
-| `blur`, `saturate`, `brightness` | Filtro que se aplica a lo que hay detrás |
-| `solid` | Color opaco que sustituye al cristal en los *fallbacks* |
-| `highlight` | Color del foco que sigue al cursor |
+| `fill` | The glass fill (a translucent gradient) |
+| `tint` | The base tint |
+| `edge` | Border color of small elements |
+| `border` | The gradient of the 1 px border on panels |
+| `sheen` | The top highlight |
+| `shadow` | Outer shadow and inner highlights |
+| `blur`, `saturate`, `brightness` | The filter applied to whatever is behind |
+| `solid` | The opaque color that replaces glass in fallbacks |
+| `highlight` | The color of the cursor spotlight |
 
-Una variación de estilo solo tiene que redefinir estos tokens y la paleta; `lystral/styles/light.json` es el ejemplo.
+A style variation only has to redefine these tokens and the palette; `lystral/styles/light.json` is the example.
 
-### Cómo está hecho el cristal
+### How the glass is built
 
-Hay dos recetas en `lystral/assets/css/glass.css`:
+There are two recipes in `lystral/assets/css/glass.css`:
 
-- **Paneles** (tarjetas, grupos, cabecera): el desenfoque va en un `::before` y el borde con degradado en un `::after` recortado con una máscara. El propio elemento no lleva `backdrop-filter`, así que se puede anidar cristal dentro de cristal y usar hijos con `position: fixed`.
-- **Elementos** (botones, píldoras, controles): fondo, borde y filtro directamente sobre el elemento.
+- **Panels** (cards, groups, the header): the blur sits on a `::before` and the gradient border on a `::after` cut out with a mask. The element itself has no `backdrop-filter`, so glass can be nested inside glass and children can use `position: fixed`.
+- **Elements** (buttons, pills, controls): background, border and filter go directly on the element.
 
-## Accesibilidad y compatibilidad
+## Accessibility and browser support
 
-- Si el navegador no soporta `backdrop-filter`, el cristal pasa a una superficie casi opaca.
-- Con `prefers-reduced-transparency` las superficies son opacas.
-- Con `prefers-reduced-motion` se desactivan las animaciones, la rotación del carrusel y el movimiento de la aurora.
-- Con `forced-colors` (alto contraste) los bordes usan los colores del sistema.
-- Los controles del carrusel y el enlace de tarjeta completa tienen etiquetas accesibles, y el foco del teclado es visible.
+- If the browser does not support `backdrop-filter`, glass becomes an almost opaque surface.
+- With `prefers-reduced-transparency`, surfaces are opaque.
+- With `prefers-reduced-motion`, animations, slider rotation and aurora drift are turned off.
+- With `forced-colors` (high contrast), borders use system colors.
+- The slider controls and the whole-card link have accessible labels, and keyboard focus is visible.
 
-## Desarrollo
+## Development
 
 ```bash
 npm install
@@ -239,65 +239,65 @@ npm run build
 npm run playground
 ```
 
-`npm run playground` arranca un WordPress desechable en `http://127.0.0.1:9400` con [WordPress Playground](https://wordpress.github.io/wordpress-playground/), sin PHP ni base de datos instalados. Monta el tema, lo activa, pone el sitio en español e importa el contenido de `demo/`: una portada hecha con patrones, una página con todos los patrones, un *kitchen sink* con los bloques nativos y varias entradas. Cada arranque empieza de cero.
+`npm run playground` starts a throwaway WordPress at `http://127.0.0.1:9400` with [WordPress Playground](https://wordpress.github.io/wordpress-playground/), with no PHP or database to install. It mounts the theme, activates it, switches the site to Spanish and imports the content in `demo/`: a home page made of patterns, a page with every pattern, a kitchen sink of core blocks, and a few posts. Every start begins from scratch.
 
-| Comando | Qué hace |
+| Command | What it does |
 |---|---|
-| `npm run build` | Compila los bloques de `src/blocks` en `lystral/build/blocks`. |
-| `npm run start` | Igual, pero recompila al guardar. |
-| `npm run playground` | Arranca el WordPress local de demostración. |
-| `npm run lint:js` | Revisa el JavaScript de los bloques. |
-| `npm run lint:css` | Revisa el SCSS de los bloques y el CSS del tema. |
-| `npm run i18n` | Regenera `lystral/languages` a partir de `i18n/es_ES.json`. |
-| `npm run fonts` | Copia las fuentes variables desde `@fontsource` a `lystral/assets/fonts`. |
-| `npm run screenshots` | Rehace las capturas de `docs/screenshots` (con la demo arrancada). |
-| `npm run zip` | Genera `lystral.zip`, listo para subir a WordPress. |
+| `npm run build` | Builds the blocks in `src/blocks` into `lystral/build/blocks`. |
+| `npm run start` | Same, rebuilding on save. |
+| `npm run playground` | Starts the local demo WordPress. |
+| `npm run lint:js` | Lints the blocks' JavaScript. |
+| `npm run lint:css` | Lints the blocks' SCSS and the theme's CSS. |
+| `npm run i18n` | Regenerates `lystral/languages` from `i18n/es_ES.json`. |
+| `npm run fonts` | Copies the variable fonts from `@fontsource` into `lystral/assets/fonts`. |
+| `npm run screenshots` | Retakes the screenshots in `docs/screenshots` (with the demo running). |
+| `npm run zip` | Produces `lystral.zip`, ready to upload to WordPress. |
 
-Para publicar una versión: `npm run build`, `npm run i18n` y `npm run zip`, en ese orden.
+To cut a release: `npm run build`, `npm run i18n` and `npm run zip`, in that order.
 
-`npm run screenshots` usa un Chrome o Edge ya instalado. Si no está en una ruta habitual, indícala con la variable de entorno `CHROME_PATH`.
+`npm run screenshots` uses an installed Chrome or Edge. If it is not in a usual location, point to it with the `CHROME_PATH` environment variable.
 
-La carpeta `demo/local/` está ignorada por git. Si existe `demo/local/setup.php`, la demo lo ejecuta al arrancar; sirve para tener páginas de prueba propias sin subirlas al repositorio.
+The `demo/local/` folder is ignored by git. If `demo/local/setup.php` exists, the demo runs it on start; use it to keep test pages of your own out of the repository.
 
-## Traducciones
+## Translations
 
-El código fuente está en inglés y el *text domain* es `lystral`. La traducción al español se mantiene en un único archivo, `i18n/es_ES.json`, con el texto original como clave (o `contexto|texto` cuando lleva contexto).
+The source is in English and the text domain is `lystral`. The Spanish translation is kept in a single file, `i18n/es_ES.json`, keyed by the original text (or `context|text` when a string has context).
 
-`npm run i18n` recorre el tema, avisa de las cadenas sin traducir y genera en `lystral/languages` los archivos `.po`, `.mo`, `.l10n.php` y los JSON que carga el editor de bloques. Para añadir otro idioma, crea `i18n/<locale>.json` con las mismas claves.
+`npm run i18n` scans the theme, reports untranslated strings, and writes the `.po`, `.mo`, `.l10n.php` and the JSON files the block editor loads into `lystral/languages`. To add another language, create `i18n/<locale>.json` with the same keys.
 
-## Estructura del repositorio
+## Repository layout
 
 ```
-lystral/                 El tema instalable
-├─ style.css             Cabecera del tema
-├─ theme.json            Paleta, tipografía, espaciado, tokens del cristal y estilos de bloques
-├─ functions.php         Carga inc/*
-├─ inc/                  Configuración, registro de bloques, estilos de bloque y categorías de patrones
-├─ assets/css/           base.css, glass.css y un CSS por bloque nativo en blocks/
-├─ assets/fonts/         Fuentes variables locales
-├─ templates/  parts/    Plantillas y partes de plantilla
-├─ patterns/             Patrones en PHP, con textos traducibles
-├─ styles/               Variaciones de estilo (light.json)
-└─ languages/            Traducciones generadas
-src/blocks/              Fuentes de los bloques propios
-src/shared/              Utilidades compartidas entre bloques
-demo/                    Contenido de la demo local
-i18n/                    Traducciones fuente
-scripts/                 Fuentes, traducciones, capturas y empaquetado
-docs/screenshots/        Capturas de este README
-blueprint.json           Receta de WordPress Playground
+lystral/                 The installable theme
+├─ style.css             Theme header
+├─ theme.json            Palette, typography, spacing, glass tokens and block styles
+├─ functions.php         Loads inc/*
+├─ inc/                  Setup, block registration, block styles and pattern categories
+├─ assets/css/           base.css, glass.css and one CSS file per core block in blocks/
+├─ assets/fonts/         Local variable fonts
+├─ templates/  parts/    Templates and template parts
+├─ patterns/             PHP patterns with translatable copy
+├─ styles/               Style variations (light.json)
+└─ languages/            Generated translations
+src/blocks/              Sources of the theme's own blocks
+src/shared/              Utilities shared between blocks
+demo/                    Content for the local demo
+i18n/                    Translation sources
+scripts/                 Fonts, translations, screenshots and packaging
+docs/screenshots/        The screenshots in this README
+blueprint.json           WordPress Playground blueprint
 ```
 
-## Limitaciones conocidas
+## Known limitations
 
-- **Los bloques propios viven en el tema.** Si cambias de tema, el contenido creado con ellos deja de mostrarse. Por el mismo motivo, el directorio de temas de wordpress.org no lo aceptaría tal cual: allí exigen que los bloques vayan en un plugin. La carpeta `src/blocks` está separada para que moverlos a un plugin sea sencillo.
-- **No hay bloque de formulario.** WordPress tampoco trae uno; para formularios de contacto hace falta un plugin.
-- **`backdrop-filter` tiene coste de pintado.** Muchas superficies de cristal grandes sobre fondos animados pueden notarse en equipos modestos.
-- **Las diapositivas de vídeo del carrusel no se han probado** con archivos reales; sí las de imagen y las de Fondo.
-- Los *fallbacks* de accesibilidad están implementados, pero no se han comprobado con emulación en navegador.
+- **The blocks live in the theme.** If you switch themes, content built with them stops rendering. For the same reason the wordpress.org theme directory would not accept it as is: blocks are required to ship in a plugin there. `src/blocks` is kept separate so moving them to a plugin is straightforward.
+- **There is no form block.** WordPress does not ship one either; contact forms need a plugin.
+- **`backdrop-filter` has a paint cost.** Many large glass surfaces over animated backgrounds can be noticeable on modest hardware.
+- **Video slides in the slider have not been tested** with real files; image and Cover slides have.
+- The accessibility fallbacks are implemented but have not been verified with browser emulation.
 
-## Licencia
+## License
 
-GPL-2.0-or-later. Consulta [LICENSE](LICENSE).
+GPL-2.0-or-later. See [LICENSE](LICENSE).
 
-Las fuentes [Outfit](https://github.com/Outfitio/Outfit-Fonts) y [Manrope](https://github.com/sharanda/manrope) se distribuyen bajo la SIL Open Font License 1.1; los detalles están en `lystral/readme.txt`.
+The [Outfit](https://github.com/Outfitio/Outfit-Fonts) and [Manrope](https://github.com/sharanda/manrope) fonts are distributed under the SIL Open Font License 1.1; details are in `lystral/readme.txt`.

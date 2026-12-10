@@ -64,6 +64,14 @@
 			margin-left: auto;
 		}
 
+		// A logo sits in a flex row, so on a narrow screen it would shrink to nothing
+		// to make room for the text: keep it at its own size.
+		.wp-block-site-logo,
+		.wp-block-image,
+		img {
+			flex-shrink: 0;
+		}
+
 		> .wp-block-buttons .wp-block-button__link {
 			padding: 0.7em 1.25em;
 			white-space: nowrap;

@@ -38,6 +38,9 @@
 	--lystral-header-blur: 14px;
 
 	box-sizing: border-box;
+	// Keep the bar's top margin inside the block: otherwise it collapses through the
+	// sticky wrapper and the floating bar sticks flush to the top of the viewport.
+	display: flow-root;
 	padding-inline: 12px;
 	pointer-events: none;
 	width: 100%;

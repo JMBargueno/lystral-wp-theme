@@ -167,7 +167,9 @@
 
 		@include glass-control;
 		position: absolute;
-		bottom: 14px;
+		// High enough to clear a video's player controls. Kept at the same height on
+		// every slide, so it never jumps and is always found in the same place.
+		bottom: 72px;
 		left: 50%;
 		z-index: 2;
 		display: flex;

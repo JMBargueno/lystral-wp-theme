@@ -3,7 +3,7 @@ Contributors: jmbargueno
 Requires at least: 6.7
 Tested up to: 6.8
 Requires PHP: 8.0
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,6 +20,11 @@ Lystral is a block theme. Everything is edited from the site editor: templates, 
 * Glass falls back to solid surfaces when backdrop-filter is not supported or the visitor prefers reduced transparency. Motion is disabled for visitors who prefer reduced motion.
 
 == Changelog ==
+
+= 1.1.0 =
+* The floating header keeps its top margin instead of sticking flush to the top of the screen.
+* The header logo no longer shrinks on narrow screens.
+* Theme URI and author now point to the project.
 
 = 1.0.0 =
 * Initial release.

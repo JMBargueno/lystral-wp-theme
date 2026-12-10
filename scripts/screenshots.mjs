@@ -87,6 +87,12 @@ try {
 await open( '/' );
 await shot( 'home-hero.jpg' );
 
+// The theme's own preview, shown in Appearance > Themes (1200x900).
+await open( '/', { width: 1200, height: 900, scale: 1 } );
+await page.screenshot( { path: join( root, 'lystral', 'screenshot.jpg' ), type: 'jpeg', quality: 88 } );
+console.log( 'lystral/screenshot.jpg' );
+await open( '/' );
+
 await scrollTo( '.wp-block-lystral-glass-card' );
 await shot( 'glass-cards.jpg' );
 

@@ -40,12 +40,66 @@ function lystral_sliders_default_options() {
 }
 
 /**
+ * The <video> element of a video slide.
+ *
+ * Every mode keeps the controls, so a visitor can always pause or mute. Videos that play
+ * on their own are muted, because browsers only allow muted autoplay. The theme slider's
+ * script plays them when their slide is shown, pauses them when it is not, and waits for
+ * a video that is playing (and not looping) to end before moving on.
+ *
+ * @param array $slide Slide from lystral_sliders_get_slides().
+ * @return string Markup, or '' when the file is missing.
+ */
+function lystral_sliders_video_markup( array $slide ) {
+	$url = wp_get_attachment_url( $slide['id'] );
+
+	if ( ! $url ) {
+		return '';
+	}
+
+	$attributes = array( 'controls', 'playsinline' );
+
+	if ( 'manual' === $slide['play'] ) {
+		$attributes[] = 'preload="metadata"';
+	} else {
+		$attributes[] = 'autoplay';
+		$attributes[] = 'muted';
+		$attributes[] = 'preload="auto"';
+
+		if ( 'loop' === $slide['play'] ) {
+			$attributes[] = 'loop';
+		}
+	}
+
+	// A poster: the video's own featured image (WordPress sets one from embedded cover
+	// art) when it has one.
+	$poster = get_post_thumbnail_id( $slide['id'] );
+	$poster = $poster ? wp_get_attachment_image_url( $poster, 'large' ) : '';
+
+	if ( $poster ) {
+		$attributes[] = 'poster="' . esc_url( $poster ) . '"';
+	}
+
+	$label = (string) get_post_meta( $slide['id'], '_wp_attachment_image_alt', true );
+
+	if ( '' === $label && '' === $slide['caption'] ) {
+		$label = get_the_title( $slide['id'] );
+	}
+
+	if ( '' !== $label ) {
+		$attributes[] = 'aria-label="' . esc_attr( $label ) . '"';
+	}
+
+	return '<video ' . implode( ' ', $attributes ) . ' src="' . esc_url( $url ) . '"></video>';
+}
+
+/**
  * Renders a saved slider.
  *
  * @param int   $slider_id Slider post ID.
  * @param array $options   Display options (see lystral_sliders_default_options()) plus
  *                         block supports to pass through: align, className, style.
- * @return string Markup, or an empty string when the slider has no usable photos.
+ * @return string Markup, or an empty string when the slider has no usable slides.
  */
 function lystral_sliders_render( $slider_id, array $options = array() ) {
 	$slider = get_post( (int) $slider_id );
@@ -64,6 +118,19 @@ function lystral_sliders_render( $slider_id, array $options = array() ) {
 	$html    = '';
 
 	foreach ( $slides as $slide ) {
+		$caption = '' !== $slide['caption']
+			? '<figcaption class="wp-element-caption">' . esc_html( $slide['caption'] ) . '</figcaption>'
+			: '';
+
+		if ( 'video' === $slide['type'] ) {
+			$video = lystral_sliders_video_markup( $slide );
+
+			if ( $video ) {
+				$html .= '<figure class="wp-block-video">' . $video . $caption . '</figure>';
+			}
+			continue;
+		}
+
 		$image = wp_get_attachment_image(
 			$slide['id'],
 			'large',
@@ -71,15 +138,9 @@ function lystral_sliders_render( $slider_id, array $options = array() ) {
 			array( 'class' => 'wp-image-' . $slide['id'] )
 		);
 
-		if ( ! $image ) {
-			continue;
+		if ( $image ) {
+			$html .= '<figure class="wp-block-image size-large">' . $image . $caption . '</figure>';
 		}
-
-		$caption = '' !== $slide['caption']
-			? '<figcaption class="wp-element-caption">' . esc_html( $slide['caption'] ) . '</figcaption>'
-			: '';
-
-		$html .= '<figure class="wp-block-image size-large">' . $image . $caption . '</figure>';
 	}
 
 	if ( '' === $html ) {

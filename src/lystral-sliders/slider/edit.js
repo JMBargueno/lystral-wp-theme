@@ -136,7 +136,7 @@ export default function Edit( { attributes, setAttributes } ) {
 						target="_blank"
 						rel="noopener noreferrer"
 					>
-						{ __( 'Edit photos', 'lystral-sliders' ) }
+						{ __( 'Edit slides', 'lystral-sliders' ) }
 					</ToolbarButton>
 				</ToolbarGroup>
 			</BlockControls>
@@ -150,7 +150,7 @@ export default function Edit( { attributes, setAttributes } ) {
 					<p>
 						<ExternalLink href={ editUrl( sliderId ) }>
 							{ __(
-								'Edit the photos of this slider',
+								'Edit the photos and videos of this slider',
 								'lystral-sliders'
 							) }
 						</ExternalLink>
@@ -210,7 +210,7 @@ export default function Edit( { attributes, setAttributes } ) {
 						__next40pxDefaultSize
 						label={ __( 'Shape', 'lystral-sliders' ) }
 						help={ __(
-							'Photos are cropped to fill the slide.',
+							'Photos and videos are cropped to fill the slide.',
 							'lystral-sliders'
 						) }
 						value={ aspectRatio }
@@ -244,7 +244,7 @@ export default function Edit( { attributes, setAttributes } ) {
 							},
 							{
 								label: __(
-									'Follow the photo height',
+									'Follow the height of each slide',
 									'lystral-sliders'
 								),
 								value: 'auto',
@@ -293,7 +293,7 @@ export default function Edit( { attributes, setAttributes } ) {
 								) }
 							>
 								{ __(
-									'This slider has no photos yet, or it is a draft. Add photos and publish it.',
+									'This slider has no photos or videos yet. Add some and publish it.',
 									'lystral-sliders'
 								) }
 							</Placeholder>

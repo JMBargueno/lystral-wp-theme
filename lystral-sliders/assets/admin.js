@@ -30,15 +30,22 @@
 
 	const addRow = ( attachment ) => {
 		const row = template.content.firstElementChild.cloneNode( true );
+		const isVideo = 'video' === attachment.type;
 		const sizes = attachment.sizes || {};
-		const thumb = sizes.thumbnail || sizes.medium || sizes.full || {};
+		const photo = sizes.thumbnail || sizes.medium || sizes.full || {};
+		// Videos carry their poster (or the generic video icon) in thumb / image.
+		const thumb = isVideo
+			? ( attachment.thumb || attachment.image || {} ).src ||
+			  attachment.icon
+			: photo.url || attachment.url;
 
+		row.dataset.type = isVideo ? 'video' : 'image';
 		row.querySelector( 'input[type="hidden"]' ).value = attachment.id;
 		row.querySelector( 'input[type="text"]' ).value =
 			attachment.caption || '';
 		const img = row.querySelector( 'img' );
-		img.src = thumb.url || attachment.url;
-		img.alt = attachment.alt || '';
+		img.src = thumb;
+		img.alt = attachment.alt || ( isVideo ? attachment.title : '' );
 		list.appendChild( row );
 	};
 
@@ -49,7 +56,7 @@
 			frame = window.wp.media( {
 				title: l10n.frameTitle,
 				button: { text: l10n.frameButton },
-				library: { type: 'image' },
+				library: { type: [ 'image', 'video' ] },
 				multiple: 'add',
 			} );
 			// Open on the library, not on the upload tab.

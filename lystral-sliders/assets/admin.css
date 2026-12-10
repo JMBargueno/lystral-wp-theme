@@ -40,9 +40,48 @@
 	background: #f0f0f1;
 }
 
-.lystral-sliders-photo__caption {
+.lystral-sliders-photo__media {
+	position: relative;
+	flex: none;
+	line-height: 0;
+}
+
+.lystral-sliders-photo__badge {
+	display: none;
+	position: absolute;
+	bottom: 4px;
+	left: 4px;
+	padding: 2px 6px;
+	border-radius: 2px;
+	background: rgba(0, 0, 0, 0.7);
+	color: #fff;
+	font-size: 11px;
+	line-height: 1.4;
+}
+
+.lystral-sliders-photo[data-type="video"] .lystral-sliders-photo__badge {
+	display: block;
+}
+
+.lystral-sliders-photo[data-type="video"] .lystral-sliders-photo__thumb {
+	object-fit: contain;
+}
+
+.lystral-sliders-photo__fields {
+	display: flex;
 	flex: 1;
+	flex-direction: column;
+	gap: 6px;
 	min-width: 0;
+}
+
+.lystral-sliders-photo__play select {
+	max-width: 100%;
+}
+
+/* Photos have no playback: the field stays in the form, so the lists keep their order. */
+.lystral-sliders-photo:not([data-type="video"]) .lystral-sliders-photo__play {
+	display: none;
 }
 
 .lystral-sliders-photo__actions {
@@ -124,7 +163,7 @@
 		flex-wrap: wrap;
 	}
 
-	.lystral-sliders-photo__caption {
+	.lystral-sliders-photo__fields {
 		flex-basis: 100%;
 		order: 5;
 	}

@@ -82,6 +82,7 @@ wp_insert_comment(
 // gradients with GD and adds them to the Media Library.
 if ( post_type_exists( 'lystral_slider' ) && function_exists( 'imagecreatetruecolor' ) ) {
 	require_once ABSPATH . 'wp-admin/includes/image.php';
+	require_once ABSPATH . 'wp-admin/includes/media.php';
 
 	$uploads = wp_upload_dir();
 	$colors  = array(
@@ -124,6 +125,34 @@ if ( post_type_exists( 'lystral_slider' ) && function_exists( 'imagecreatetrueco
 		$slides[] = array(
 			'id'      => $attachment,
 			'caption' => $name,
+		);
+	}
+
+	// A short generated clip, shown second, that plays on its own.
+	$clip = $uploads['path'] . '/demo-video.mp4';
+
+	if ( copy( __DIR__ . '/media/demo-video.mp4', $clip ) ) {
+		$video = wp_insert_attachment(
+			array(
+				'post_title'     => 'Moving gradient',
+				'post_mime_type' => 'video/mp4',
+				'post_status'    => 'inherit',
+			),
+			$clip
+		);
+		wp_update_attachment_metadata( $video, wp_generate_attachment_metadata( $video, $clip ) );
+
+		array_splice(
+			$slides,
+			1,
+			0,
+			array(
+				array(
+					'id'      => $video,
+					'caption' => 'Video',
+					'play'    => 'autoplay',
+				),
+			)
 		);
 	}
 

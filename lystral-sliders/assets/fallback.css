@@ -13,7 +13,8 @@
 	scroll-snap-align: start;
 }
 
-.lystral-sliders-fallback img {
+.lystral-sliders-fallback img,
+.lystral-sliders-fallback video {
 	display: block;
 	width: 100%;
 	height: auto;

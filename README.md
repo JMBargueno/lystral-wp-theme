@@ -149,15 +149,21 @@ Behavior:
 
 ## Lystral Sliders (companion plugin)
 
-`lystral-sliders/` is an optional plugin that adds a **Sliders** section to the admin, so photo sliders are managed in one place instead of inside each page.
+`lystral-sliders/` is an optional plugin that adds a **Sliders** section to the admin, so sliders of photos and videos are managed in one place instead of inside each page.
 
-- **Sliders → Add slider**: give it a name, press **Add photos** and pick several photos at once from the Media Library. Drag them by the handle or the thumbnail, or use the arrows, to change the order; write a caption for each one if you want; remove the ones you no longer need. Publish it: drafts are not shown on the site.
+- **Sliders → Add slider**: give it a name, press **Add photos or videos** and pick several at once from the Media Library. Drag them by the handle or the thumbnail, or use the arrows, to change the order; write a caption for each one if you want; remove the ones you no longer need. Publish it: drafts are not shown on the site.
+- **Videos** play in the browser's own player, and each one has a playback mode:
+  - *With controls*: the visitor presses play, and the slider waits while it plays.
+  - *Plays on its own*: starts muted when its slide is shown; the slider moves on once it ends.
+  - *In a loop*: plays muted over and over, like a moving photo, while the slider keeps its pace.
+
+  Every mode keeps the controls, so visitors can always pause or unmute. A video's featured image, if it has one, is used as its poster. Keep videos short and compressed: they are served as uploaded.
 - **Saved slider block** (`lystral-sliders/slider`): choose one of the sliders and set autoplay, seconds on each slide, transition, shape, arrows and dots. The editor shows a live preview, and **Edit photos** in the toolbar opens the slider in a new tab.
 - **Shortcode**: `[lystral_slider id="123"]`, with optional `autoplay="0"`, `interval="8"`, `transition="fade"`, `ratio="4/3"` (or `auto`), `arrows="0"`, `dots="0"` and `align="wide"`. The slider's edit screen and the slider list show it ready to copy.
 
-When the Lystral theme is active, sliders render with the theme's [glass slider](#glass-slider-lystralslider): each photo is an Image block, and its caption is the glass chip. With any other theme they fall back to a strip of photos that scrolls horizontally, so content does not break when the theme changes.
+When the Lystral theme is active, sliders render with the theme's [glass slider](#glass-slider-lystralslider): each photo is an Image block and each video a Video block, and the caption is the glass chip. With any other theme they fall back to a strip that scrolls horizontally, so content does not break when the theme changes.
 
-Changing the photos of a slider updates every page that shows it. Photos deleted from the Media Library drop out of the slider on their own.
+Changing a slider updates every page that shows it. Photos and videos deleted from the Media Library drop out of the slider on their own.
 
 Install it like any plugin: upload `lystral-sliders.zip` (built with `npm run zip`) in **Plugins → Add New Plugin → Upload Plugin**, or copy the built `lystral-sliders/` folder into `wp-content/plugins/`. It requires WordPress 6.7 and PHP 8.0, and is translated into Spanish.
 
@@ -254,7 +260,7 @@ npm run build
 npm run playground
 ```
 
-`npm run playground` starts a throwaway WordPress at `http://127.0.0.1:9400` with [WordPress Playground](https://wordpress.github.io/wordpress-playground/), with no PHP or database to install. It mounts the theme and the Lystral Sliders plugin, activates them, switches the site to Spanish and imports the content in `demo/`: a home page made of patterns, a page with every pattern, a kitchen sink of core blocks, a few posts, and a "Saved slider" page that shows a demo slider through the block and the shortcode. Every start begins from scratch.
+`npm run playground` starts a throwaway WordPress at `http://127.0.0.1:9400` with [WordPress Playground](https://wordpress.github.io/wordpress-playground/), with no PHP or database to install. It mounts the theme and the Lystral Sliders plugin, activates them, switches the site to Spanish and imports the content in `demo/`: a home page made of patterns, a page with every pattern, a kitchen sink of core blocks, a few posts, and a "Saved slider" page that shows a demo slider (four generated gradients and a short clip from `demo/media/`) through the block and the shortcode. Every start begins from scratch.
 
 | Command | What it does |
 |---|---|
@@ -317,7 +323,7 @@ blueprint.json           WordPress Playground blueprint
 - **The blocks live in the theme.** If you switch themes, content built with them stops rendering. For the same reason the wordpress.org theme directory would not accept it as is: blocks are required to ship in a plugin there. `src/blocks` is kept separate so moving them to a plugin is straightforward.
 - **There is no form block.** WordPress does not ship one either; contact forms need a plugin.
 - **`backdrop-filter` has a paint cost.** Many large glass surfaces over animated backgrounds can be noticeable on modest hardware.
-- **Video slides in the slider have not been tested** with real files; image and Cover slides have.
+- **After a video ends, the slider moves on at its next check**, up to one interval later, not the moment the video ends.
 - The accessibility fallbacks are implemented but have not been verified with browser emulation.
 
 ## License

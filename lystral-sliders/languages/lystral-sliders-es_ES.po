@@ -7,17 +7,17 @@ Content-Transfer-Encoding: 8bit
 Plural-Forms: nplurals=2; plural=(n != 1);
 "
 
-msgid "%d photos"
-msgstr "%d fotos"
+msgid "%d slides"
+msgstr "%d diapositivas"
 
-msgid "1 photo"
-msgstr "1 foto"
+msgid "1 slide"
+msgstr "1 diapositiva"
 
-msgid "Add photos"
-msgstr "Añadir fotos"
+msgid "Add photos or videos"
+msgstr "Añadir fotos o vídeos"
 
-msgid "Add photos to the slider"
-msgstr "Añadir fotos al slider"
+msgid "Add photos or videos to the slider"
+msgstr "Añadir fotos o vídeos al slider"
 
 msgid "Add slider"
 msgstr "Añadir slider"
@@ -49,8 +49,8 @@ msgstr "En el editor, añade el bloque «Slider guardado» y elige este slider."
 msgid "Lystral Sliders"
 msgstr "Lystral Sliders"
 
-msgid "Manage photo sliders from their own admin screen and show them anywhere with a block or a shortcode. Uses the Lystral theme's glass slider when the theme is active."
-msgstr "Gestiona sliders de fotos desde su propia sección del escritorio y muéstralos donde quieras con un bloque o un shortcode. Usa el slider de cristal del tema Lystral cuando el tema está activo."
+msgid "Manage photo and video sliders from their own admin screen and show them anywhere with a block or a shortcode. Uses the Lystral theme's glass slider when the theme is active."
+msgstr "Gestiona sliders de fotos y vídeos desde su propia sección del escritorio y muéstralos donde quieras con un bloque o un shortcode. Usa el slider de cristal del tema Lystral cuando el tema está activo."
 
 msgid "Move down"
 msgstr "Bajar"
@@ -70,11 +70,20 @@ msgstr "No se han encontrado sliders."
 msgid "Or paste this shortcode:"
 msgstr "O pega este shortcode:"
 
-msgid "Photos"
-msgstr "Fotos"
+msgid "Photos and videos"
+msgstr "Fotos y vídeos"
 
-msgid "Pick several photos at once from the Media Library. Drag them, or use the arrows, to change the order. The first photo is the one shown first."
-msgstr "Elige varias fotos a la vez de la biblioteca de medios. Arrástralas, o usa las flechas, para cambiar el orden. La primera foto es la que se muestra primero."
+msgid "Pick several photos and videos at once from the Media Library. Drag them, or use the arrows, to change the order: the first one is shown first. Keep videos short and compressed, so the page stays fast."
+msgstr "Elige varias fotos y vídeos a la vez de la biblioteca de medios. Arrástralos, o usa las flechas, para cambiar el orden: el primero es el que se muestra primero. Usa vídeos cortos y comprimidos para que la página siga cargando rápido."
+
+msgid "Playback"
+msgstr "Reproducción"
+
+msgid "Plays on its own, muted, in a loop"
+msgstr "Se reproduce solo, sin sonido, en bucle"
+
+msgid "Plays on its own, muted, then the slider moves on"
+msgstr "Se reproduce solo, sin sonido, y luego pasa a la siguiente"
 
 msgid "Preview"
 msgstr "Vista previa"
@@ -109,8 +118,17 @@ msgstr "Slider actualizado."
 msgid "Sliders"
 msgstr "Sliders"
 
-msgid "This slider has no photos yet."
-msgstr "Este slider todavía no tiene fotos."
+msgid "Slides"
+msgstr "Diapositivas"
+
+msgid "This slider has no photos or videos yet."
+msgstr "Este slider todavía no tiene fotos ni vídeos."
+
+msgid "Video"
+msgstr "Vídeo"
+
+msgid "With controls: the visitor presses play"
+msgstr "Con controles: el visitante le da a reproducir"
 
 msgctxt "block description"
 msgid "Shows one of the sliders managed in the Sliders section of the admin."
@@ -135,6 +153,10 @@ msgstr "slider"
 msgctxt "block keyword"
 msgid "slideshow"
 msgstr "pase de diapositivas"
+
+msgctxt "block keyword"
+msgid "videos"
+msgstr "vídeos"
 
 msgctxt "block title"
 msgid "Saved slider"

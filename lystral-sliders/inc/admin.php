@@ -12,7 +12,7 @@ add_action(
 	static function () {
 		add_meta_box(
 			'lystral-sliders-photos',
-			__( 'Photos', 'lystral-sliders' ),
+			__( 'Photos and videos', 'lystral-sliders' ),
 			'lystral_sliders_photos_box',
 			'lystral_slider',
 			'normal',
@@ -50,16 +50,16 @@ add_action(
 			'lystral-sliders-admin',
 			'window.lystralSliders = ' . wp_json_encode(
 				array(
-					'frameTitle'  => __( 'Add photos to the slider', 'lystral-sliders' ),
+					'frameTitle'  => __( 'Add photos or videos to the slider', 'lystral-sliders' ),
 					'frameButton' => __( 'Add to slider', 'lystral-sliders' ),
 					'caption'     => __( 'Caption (optional)', 'lystral-sliders' ),
 					'moveUp'      => __( 'Move up', 'lystral-sliders' ),
 					'moveDown'    => __( 'Move down', 'lystral-sliders' ),
 					'remove'      => __( 'Remove from slider', 'lystral-sliders' ),
 					'drag'        => __( 'Drag to reorder', 'lystral-sliders' ),
-					/* translators: %d: number of photos. */
-					'count'       => __( '%d photos', 'lystral-sliders' ),
-					'countOne'    => __( '1 photo', 'lystral-sliders' ),
+					/* translators: %d: number of slides (photos and videos). */
+					'count'       => __( '%d slides', 'lystral-sliders' ),
+					'countOne'    => __( '1 slide', 'lystral-sliders' ),
 				)
 			) . ';',
 			'before'
@@ -68,23 +68,69 @@ add_action(
 );
 
 /**
- * One row of the photo list. Also used as the template the script clones.
+ * Thumbnail of a slide for the admin list: the photo, or for a video its poster or the
+ * generic video icon.
  *
- * @param int    $id        Attachment ID, or 0 for the template.
- * @param string $caption   Caption.
- * @param string $thumbnail Thumbnail URL.
- * @param string $alt       Thumbnail alt text.
+ * @param int $id Attachment ID.
+ * @return array{0: string, 1: string} URL and alt text.
  */
-function lystral_sliders_photo_row( $id = 0, $caption = '', $thumbnail = '', $alt = '' ) {
+function lystral_sliders_slide_thumbnail( $id ) {
+	$source = wp_attachment_is_image( $id ) ? $id : (int) get_post_thumbnail_id( $id );
+	$thumb  = $source ? wp_get_attachment_image_src( $source, 'thumbnail' ) : false;
+	$alt    = (string) get_post_meta( $id, '_wp_attachment_image_alt', true );
+
+	if ( $thumb ) {
+		return array( $thumb[0], $alt );
+	}
+
+	return array( (string) wp_mime_type_icon( $id ), '' !== $alt ? $alt : get_the_title( $id ) );
+}
+
+/**
+ * One row of the slide list. Also used as the template the script clones.
+ *
+ * @param array $slide Slide (id, type, caption, play), or an empty array for the template.
+ */
+function lystral_sliders_photo_row( array $slide = array() ) {
+	$slide = array_merge(
+		array(
+			'id'      => 0,
+			'type'    => 'image',
+			'caption' => '',
+			'play'    => 'manual',
+		),
+		$slide
+	);
+
+	list( $thumbnail, $alt ) = $slide['id'] ? lystral_sliders_slide_thumbnail( $slide['id'] ) : array( '', '' );
+
+	$modes = array(
+		'manual'   => __( 'With controls: the visitor presses play', 'lystral-sliders' ),
+		'autoplay' => __( 'Plays on its own, muted, then the slider moves on', 'lystral-sliders' ),
+		'loop'     => __( 'Plays on its own, muted, in a loop', 'lystral-sliders' ),
+	);
 	?>
-	<li class="lystral-sliders-photo">
+	<li class="lystral-sliders-photo" data-type="<?php echo esc_attr( $slide['type'] ); ?>">
 		<span class="lystral-sliders-photo__handle" aria-hidden="true" title="<?php esc_attr_e( 'Drag to reorder', 'lystral-sliders' ); ?>"></span>
-		<img class="lystral-sliders-photo__thumb" src="<?php echo esc_url( $thumbnail ); ?>" alt="<?php echo esc_attr( $alt ); ?>" width="96" height="64" />
-		<input type="hidden" name="lystral_slides[id][]" value="<?php echo esc_attr( (string) $id ); ?>" />
-		<label class="lystral-sliders-photo__caption">
-			<span class="screen-reader-text"><?php esc_html_e( 'Caption (optional)', 'lystral-sliders' ); ?></span>
-			<input type="text" class="widefat" name="lystral_slides[caption][]" value="<?php echo esc_attr( $caption ); ?>" placeholder="<?php esc_attr_e( 'Caption (optional)', 'lystral-sliders' ); ?>" />
-		</label>
+		<span class="lystral-sliders-photo__media">
+			<img class="lystral-sliders-photo__thumb" src="<?php echo esc_url( $thumbnail ); ?>" alt="<?php echo esc_attr( $alt ); ?>" width="96" height="64" />
+			<span class="lystral-sliders-photo__badge"><?php esc_html_e( 'Video', 'lystral-sliders' ); ?></span>
+		</span>
+		<input type="hidden" name="lystral_slides[id][]" value="<?php echo esc_attr( (string) $slide['id'] ); ?>" />
+		<span class="lystral-sliders-photo__fields">
+			<label class="lystral-sliders-photo__caption">
+				<span class="screen-reader-text"><?php esc_html_e( 'Caption (optional)', 'lystral-sliders' ); ?></span>
+				<input type="text" class="widefat" name="lystral_slides[caption][]" value="<?php echo esc_attr( $slide['caption'] ); ?>" placeholder="<?php esc_attr_e( 'Caption (optional)', 'lystral-sliders' ); ?>" />
+			</label>
+			<label class="lystral-sliders-photo__play">
+				<span class="screen-reader-text"><?php esc_html_e( 'Playback', 'lystral-sliders' ); ?></span>
+				<select name="lystral_slides[play][]">
+					<?php foreach ( $modes as $value => $label ) : ?>
+						<option value="<?php echo esc_attr( $value ); ?>" <?php selected( $slide['play'], $value ); ?>><?php echo esc_html( $label ); ?></option>
+					<?php endforeach; ?>
+				</select>
+			</label>
+		</span>
 		<span class="lystral-sliders-photo__actions">
 			<button type="button" class="button-link lystral-sliders-photo__up" aria-label="<?php esc_attr_e( 'Move up', 'lystral-sliders' ); ?>"><span class="dashicons dashicons-arrow-up-alt2" aria-hidden="true"></span></button>
 			<button type="button" class="button-link lystral-sliders-photo__down" aria-label="<?php esc_attr_e( 'Move down', 'lystral-sliders' ); ?>"><span class="dashicons dashicons-arrow-down-alt2" aria-hidden="true"></span></button>
@@ -95,7 +141,7 @@ function lystral_sliders_photo_row( $id = 0, $caption = '', $thumbnail = '', $al
 }
 
 /**
- * The photos meta box.
+ * The slides meta box.
  *
  * @param WP_Post $post Slider being edited.
  */
@@ -105,26 +151,20 @@ function lystral_sliders_photos_box( $post ) {
 	$slides = lystral_sliders_get_slides( $post->ID );
 	?>
 	<p class="description">
-		<?php esc_html_e( 'Pick several photos at once from the Media Library. Drag them, or use the arrows, to change the order. The first photo is the one shown first.', 'lystral-sliders' ); ?>
+		<?php esc_html_e( 'Pick several photos and videos at once from the Media Library. Drag them, or use the arrows, to change the order: the first one is shown first. Keep videos short and compressed, so the page stays fast.', 'lystral-sliders' ); ?>
 	</p>
 	<ul class="lystral-sliders-photos" data-empty="<?php echo $slides ? '0' : '1'; ?>">
 		<?php
 		foreach ( $slides as $slide ) {
-			$thumb = wp_get_attachment_image_src( $slide['id'], 'thumbnail' );
-			lystral_sliders_photo_row(
-				$slide['id'],
-				$slide['caption'],
-				$thumb ? $thumb[0] : '',
-				(string) get_post_meta( $slide['id'], '_wp_attachment_image_alt', true )
-			);
+			lystral_sliders_photo_row( $slide );
 		}
 		?>
 	</ul>
-	<p class="lystral-sliders-empty"><?php esc_html_e( 'This slider has no photos yet.', 'lystral-sliders' ); ?></p>
+	<p class="lystral-sliders-empty"><?php esc_html_e( 'This slider has no photos or videos yet.', 'lystral-sliders' ); ?></p>
 	<p class="lystral-sliders-toolbar">
 		<button type="button" class="button button-primary lystral-sliders-add">
 			<span class="dashicons dashicons-format-gallery" aria-hidden="true"></span>
-			<?php esc_html_e( 'Add photos', 'lystral-sliders' ); ?>
+			<?php esc_html_e( 'Add photos or videos', 'lystral-sliders' ); ?>
 		</button>
 		<span class="lystral-sliders-count" aria-live="polite"></span>
 	</p>
@@ -171,9 +211,10 @@ add_action(
 		$input    = isset( $_POST['lystral_slides'] ) && is_array( $_POST['lystral_slides'] ) ? wp_unslash( $_POST['lystral_slides'] ) : array();
 		$ids      = isset( $input['id'] ) && is_array( $input['id'] ) ? $input['id'] : array();
 		$captions = isset( $input['caption'] ) && is_array( $input['caption'] ) ? $input['caption'] : array();
+		$plays    = isset( $input['play'] ) && is_array( $input['play'] ) ? $input['play'] : array();
 
 		// update_post_meta() unslashes its value; slash it so backslashes in captions survive.
-		update_post_meta( $post_id, LYSTRAL_SLIDERS_META, wp_slash( lystral_sliders_sanitize_slides( $ids, $captions ) ) );
+		update_post_meta( $post_id, LYSTRAL_SLIDERS_META, wp_slash( lystral_sliders_sanitize_slides( $ids, $captions, $plays ) ) );
 	}
 );
 
@@ -188,7 +229,7 @@ add_filter(
 			array( 'lystral_preview' => '<span class="screen-reader-text">' . esc_html__( 'Preview', 'lystral-sliders' ) . '</span>' ),
 			array_slice( $columns, 1, null, true ),
 			array(
-				'lystral_photos'    => __( 'Photos', 'lystral-sliders' ),
+				'lystral_photos'    => __( 'Slides', 'lystral-sliders' ),
 				'lystral_shortcode' => __( 'Shortcode', 'lystral-sliders' ),
 			)
 		);
@@ -208,7 +249,8 @@ add_action(
 
 		if ( 'lystral_preview' === $column ) {
 			if ( $slides ) {
-				echo wp_get_attachment_image( $slides[0]['id'], array( 80, 54 ), false, array( 'class' => 'lystral-sliders-column-thumb' ) );
+				list( $thumbnail, $alt ) = lystral_sliders_slide_thumbnail( $slides[0]['id'] );
+				printf( '<img class="lystral-sliders-column-thumb" src="%s" alt="%s" width="80" height="54" />', esc_url( $thumbnail ), esc_attr( $alt ) );
 			}
 		} elseif ( 'lystral_photos' === $column ) {
 			echo esc_html( number_format_i18n( count( $slides ) ) );

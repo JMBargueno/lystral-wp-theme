@@ -5,7 +5,7 @@
 	"title": "Saved slider",
 	"category": "media",
 	"description": "Shows one of the sliders managed in the Sliders section of the admin.",
-	"keywords": [ "slider", "carousel", "gallery", "slideshow", "photos" ],
+	"keywords": [ "slider", "carousel", "gallery", "slideshow", "photos", "videos" ],
 	"textdomain": "lystral-sliders",
 	"attributes": {
 		"sliderId": { "type": "number", "default": 0 },

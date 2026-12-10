@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Lystral Sliders
  * Plugin URI:        https://github.com/JMBargueno/lystral-wp-theme
- * Description:       Manage photo sliders from their own admin screen and show them anywhere with a block or a shortcode. Uses the Lystral theme's glass slider when the theme is active.
+ * Description:       Manage photo and video sliders from their own admin screen and show them anywhere with a block or a shortcode. Uses the Lystral theme's glass slider when the theme is active.
  * Version:           1.0.0
  * Requires at least: 6.7
  * Requires PHP:      8.0

@@ -52,10 +52,38 @@ add_action(
 );
 
 /**
- * Returns the slides of a slider, dropping any whose image has been deleted.
+ * Kind of slide an attachment can be.
+ *
+ * @param int $id Attachment ID.
+ * @return string 'image', 'video', or '' when it cannot be a slide.
+ */
+function lystral_sliders_slide_type( $id ) {
+	if ( wp_attachment_is_image( $id ) ) {
+		return 'image';
+	}
+
+	return wp_attachment_is( 'video', $id ) ? 'video' : '';
+}
+
+/**
+ * How a video slide plays. Every mode keeps the player's controls.
+ *
+ * - manual:   the visitor presses play; the slider waits while it plays.
+ * - autoplay: starts muted when its slide is shown; the slider moves on when it ends.
+ * - loop:     plays muted over and over, like a moving photo.
+ *
+ * @return string[]
+ */
+function lystral_sliders_play_modes() {
+	return array( 'manual', 'autoplay', 'loop' );
+}
+
+/**
+ * Slides of a slider, skipping attachments that were deleted or are no longer an image
+ * or a video.
  *
  * @param int $slider_id Slider post ID.
- * @return array<int, array{id: int, caption: string}>
+ * @return array<int, array{id: int, type: string, caption: string, play: string}>
  */
 function lystral_sliders_get_slides( $slider_id ) {
 	$slides = get_post_meta( (int) $slider_id, LYSTRAL_SLIDERS_META, true );
@@ -67,15 +95,20 @@ function lystral_sliders_get_slides( $slider_id ) {
 	$clean = array();
 
 	foreach ( $slides as $slide ) {
-		$id = isset( $slide['id'] ) ? absint( $slide['id'] ) : 0;
+		$id   = isset( $slide['id'] ) ? absint( $slide['id'] ) : 0;
+		$type = $id ? lystral_sliders_slide_type( $id ) : '';
 
-		if ( ! $id || ! wp_attachment_is_image( $id ) ) {
+		if ( ! $type ) {
 			continue;
 		}
 
+		$play = isset( $slide['play'] ) && in_array( $slide['play'], lystral_sliders_play_modes(), true ) ? $slide['play'] : 'manual';
+
 		$clean[] = array(
 			'id'      => $id,
+			'type'    => $type,
 			'caption' => isset( $slide['caption'] ) ? (string) $slide['caption'] : '',
+			'play'    => $play,
 		);
 	}
 
@@ -83,28 +116,38 @@ function lystral_sliders_get_slides( $slider_id ) {
 }
 
 /**
- * Sanitizes slides coming from the edit form, already unslashed.
+ * Sanitizes slides coming from the edit form, already unslashed. The three lists are
+ * parallel: one entry per row of the form, in order.
  *
- * @param array $ids      Attachment IDs, in order.
- * @param array $captions Captions, in the same order.
- * @return array<int, array{id: int, caption: string}>
+ * @param array $ids      Attachment IDs.
+ * @param array $captions Captions.
+ * @param array $plays    Playback modes (only used by videos).
+ * @return array<int, array{id: int, caption: string, play?: string}>
  */
-function lystral_sliders_sanitize_slides( array $ids, array $captions ) {
-	$slides = array();
+function lystral_sliders_sanitize_slides( array $ids, array $captions, array $plays = array() ) {
+	$slides   = array();
+	$captions = array_values( $captions );
+	$plays    = array_values( $plays );
 
 	foreach ( array_values( $ids ) as $index => $id ) {
-		$id = absint( $id );
+		$id   = absint( $id );
+		$type = $id ? lystral_sliders_slide_type( $id ) : '';
 
-		if ( ! $id || ! wp_attachment_is_image( $id ) ) {
+		if ( ! $type ) {
 			continue;
 		}
 
-		$caption = isset( $captions[ $index ] ) ? sanitize_text_field( (string) $captions[ $index ] ) : '';
-
-		$slides[] = array(
+		$slide = array(
 			'id'      => $id,
-			'caption' => $caption,
+			'caption' => isset( $captions[ $index ] ) ? sanitize_text_field( (string) $captions[ $index ] ) : '',
 		);
+
+		if ( 'video' === $type ) {
+			$play          = isset( $plays[ $index ] ) ? (string) $plays[ $index ] : '';
+			$slide['play'] = in_array( $play, lystral_sliders_play_modes(), true ) ? $play : 'manual';
+		}
+
+		$slides[] = $slide;
 	}
 
 	return $slides;

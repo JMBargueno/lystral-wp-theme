@@ -1,0 +1,54 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "lystral/glass-header",
+	"title": "Glass header",
+	"category": "lystral",
+	"description": "A sticky pill-shaped header that narrows and turns to glass as the page scrolls.",
+	"keywords": [
+		"header",
+		"navigation",
+		"sticky",
+		"glass"
+	],
+	"textdomain": "lystral",
+	"attributes": {
+		"maxWidth": {
+			"type": "number",
+			"default": 1280
+		},
+		"shrunkWidth": {
+			"type": "number",
+			"default": 980
+		},
+		"topOffset": {
+			"type": "number",
+			"default": 12
+		},
+		"shrink": {
+			"type": "boolean",
+			"default": true
+		},
+		"blur": {
+			"type": "number",
+			"default": 14
+		}
+	},
+	"supports": {
+		"html": false,
+		"multiple": true,
+		"color": {
+			"text": true,
+			"background": false,
+			"link": true
+		},
+		"typography": {
+			"fontSize": true
+		}
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"viewScript": "file:./view.js",
+	"render": "file:./render.php"
+}

@@ -1,0 +1,4 @@
+// The editor adds its own outline pseudo-elements on selection; keep ours behind content.
+.editor-styles-wrapper .wp-block-lystral-glass-card.has-lift:hover {
+	transform: none;
+}

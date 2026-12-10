@@ -1,0 +1,107 @@
+.wp-block-lystral-aurora {
+	--lystral-aurora-a: var(--wp--preset--color--accent);
+	--lystral-aurora-b: var(--wp--preset--color--accent-2);
+	--lystral-aurora-c: var(--wp--preset--color--accent-3);
+	--lystral-aurora-opacity: 0.55;
+
+	position: relative;
+	isolation: isolate;
+	box-sizing: border-box;
+
+	&__orbs {
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		overflow: hidden;
+		pointer-events: none;
+		opacity: var(--lystral-aurora-opacity);
+		// The orbs layer is decoration, not content: opt it out of the layout rules.
+		margin: 0 !important;
+		max-width: none !important;
+		-webkit-mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
+		mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
+
+		span {
+			position: absolute;
+			aspect-ratio: 1;
+			border-radius: 50%;
+			will-change: transform;
+
+			&:nth-child(1) {
+				width: min(58%, 46rem);
+				left: -8%;
+				top: -18%;
+				background: radial-gradient(closest-side, var(--lystral-aurora-a), transparent);
+			}
+
+			&:nth-child(2) {
+				width: min(52%, 42rem);
+				right: -6%;
+				top: 4%;
+				background: radial-gradient(closest-side, var(--lystral-aurora-b), transparent);
+			}
+
+			&:nth-child(3) {
+				width: min(46%, 36rem);
+				left: 30%;
+				bottom: -28%;
+				background: radial-gradient(closest-side, var(--lystral-aurora-c), transparent);
+			}
+		}
+	}
+
+	&.is-animated &__orbs span {
+		animation: lystral-aurora-drift 22s ease-in-out infinite alternate;
+
+		&:nth-child(2) {
+			animation-duration: 28s;
+			animation-delay: -6s;
+			animation-direction: alternate-reverse;
+		}
+
+		&:nth-child(3) {
+			animation-duration: 34s;
+			animation-delay: -12s;
+		}
+	}
+
+	// Fixed: the light escapes the section and sits behind the whole page.
+	&.is-fixed {
+		isolation: auto;
+	}
+
+	&.is-fixed > &__orbs {
+		position: fixed;
+		-webkit-mask-image: none;
+		mask-image: none;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+
+		&.is-animated &__orbs span {
+			animation: none;
+		}
+	}
+
+	@media (forced-colors: active) {
+
+		&__orbs {
+			display: none;
+		}
+	}
+}
+
+@keyframes lystral-aurora-drift {
+
+	0% {
+		transform: translate3d(0, 0, 0) scale(1);
+	}
+
+	50% {
+		transform: translate3d(6%, 8%, 0) scale(1.12);
+	}
+
+	100% {
+		transform: translate3d(-5%, -4%, 0) scale(0.94);
+	}
+}

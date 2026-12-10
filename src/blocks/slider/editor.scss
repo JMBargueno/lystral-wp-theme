@@ -1,0 +1,32 @@
+// In the editor the track stays a scrolling strip so every slide can be reached and edited.
+.editor-styles-wrapper .wp-block-lystral-slider__track {
+
+	// The image block wraps its media in a resizer; let it fill the slide.
+	> .wp-block-image > div,
+	> .wp-block-image .components-resizable-box__container {
+		width: 100% !important;
+		height: 100% !important;
+		max-width: none !important;
+	}
+
+	// Empty image and video slides show their placeholder full size.
+	> .wp-block-image .components-placeholder,
+	> .wp-block-video .components-placeholder {
+		height: 100%;
+		min-height: 200px;
+	}
+
+	// The "add block" button takes a narrow strip at the end instead of a whole slide.
+	> .block-list-appender {
+		position: relative;
+		flex: 0 0 auto;
+		align-self: center;
+		height: auto;
+		margin: 0 16px;
+	}
+}
+
+// The editor sets an inline height on images; the fixed shape still wins.
+.editor-styles-wrapper .wp-block-lystral-slider.has-ratio .wp-block-lystral-slider__track > .wp-block-image img {
+	height: 100% !important;
+}

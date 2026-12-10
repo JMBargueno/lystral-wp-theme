@@ -1,0 +1,23 @@
+// In the editor the header is shown in its glass state and does not stick.
+.editor-styles-wrapper .wp-block-template-part:has(> .wp-block-lystral-glass-header) {
+	position: relative;
+	top: auto;
+	pointer-events: auto;
+}
+
+.editor-styles-wrapper .wp-block-lystral-glass-header {
+	pointer-events: auto;
+
+	.wp-block-lystral-glass-header__bar > .block-list-appender {
+		position: relative;
+		margin: 0;
+	}
+}
+
+// Placed in the page content, it neither sticks nor floats over a cover while editing.
+.editor-styles-wrapper .wp-block-post-content > .wp-block-lystral-glass-header,
+.editor-styles-wrapper .wp-block-post-content > .wp-block-lystral-glass-header:has(+ .wp-block-cover) {
+	position: relative;
+	top: auto;
+	height: auto;
+}

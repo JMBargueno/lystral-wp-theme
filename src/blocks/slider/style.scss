@@ -1,0 +1,301 @@
+@mixin glass-control {
+	color: var(--wp--preset--color--contrast);
+	background: var(--wp--custom--glass--fill), color-mix(in srgb, var(--wp--preset--color--base) 45%, transparent);
+	border: 1px solid var(--wp--custom--glass--edge);
+	box-shadow: var(--wp--custom--glass--shadow);
+	-webkit-backdrop-filter:
+		blur(var(--wp--custom--glass--blur))
+		saturate(var(--wp--custom--glass--saturate));
+	backdrop-filter:
+		blur(var(--wp--custom--glass--blur))
+		saturate(var(--wp--custom--glass--saturate));
+}
+
+.wp-block-lystral-slider {
+	position: relative;
+	isolation: isolate;
+	box-sizing: border-box;
+	display: flex;
+	overflow: clip;
+	border-radius: var(--wp--custom--radius--large);
+
+	&.alignfull {
+		border-radius: 0;
+	}
+
+	&__track {
+		position: relative;
+		display: flex;
+		flex: 1 1 auto;
+		min-width: 0;
+		overflow-x: auto;
+		overscroll-behavior-x: contain;
+		scroll-snap-type: x mandatory;
+		scrollbar-width: none;
+
+		&::-webkit-scrollbar {
+			display: none;
+		}
+
+		// Every direct child is one slide.
+		> * {
+			position: relative;
+			box-sizing: border-box;
+			flex: 0 0 100%;
+			min-width: 0;
+			max-width: none;
+			margin: 0;
+			border-radius: 0;
+			scroll-snap-align: start;
+			scroll-snap-stop: always;
+		}
+
+		> .wp-block-image,
+		> .wp-block-video {
+
+			img,
+			video {
+				display: block;
+				width: 100%;
+				height: auto;
+				border-radius: 0;
+			}
+
+			// Captions ride on the media as a glass chip.
+			figcaption {
+
+				@include glass-control;
+				position: absolute;
+				top: 14px;
+				left: 14px;
+				max-width: calc(100% - 28px);
+				margin: 0;
+				padding: 0.35em 0.9em;
+				border-radius: 999px;
+				font-size: var(--wp--preset--font-size--small);
+				text-align: left;
+			}
+		}
+	}
+
+	// A fixed shape: media is cropped to fill it.
+	&.has-ratio &__track {
+		aspect-ratio: var(--lystral-slider-ratio, 16 / 9);
+
+		> * {
+			height: 100%;
+		}
+
+		> .wp-block-cover {
+			min-height: 0;
+		}
+
+		> .wp-block-image,
+		> .wp-block-video {
+
+			img,
+			video {
+				height: 100%;
+				object-fit: cover;
+			}
+		}
+	}
+
+	// Fade: slides are stacked and cross-dissolve. Applied by the script only.
+	&.is-fade &__track {
+		display: grid;
+		grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+		overflow: hidden;
+
+		> * {
+			grid-area: 1 / 1;
+			opacity: 0;
+			visibility: hidden;
+			transition: opacity 0.9s var(--wp--custom--ease, ease), visibility 0s 0.9s;
+
+			&.is-active {
+				opacity: 1;
+				visibility: visible;
+				transition-delay: 0s;
+			}
+		}
+	}
+
+	&__arrow,
+	&__toggle,
+	&__dot {
+		appearance: none;
+		margin: 0;
+		padding: 0;
+		font: inherit;
+		cursor: pointer;
+
+		&:focus-visible {
+			outline: 2px solid var(--wp--preset--color--accent);
+			outline-offset: 2px;
+		}
+	}
+
+	&__arrow {
+
+		@include glass-control;
+		position: absolute;
+		top: 50%;
+		z-index: 2;
+		display: grid;
+		place-items: center;
+		width: 44px;
+		height: 44px;
+		border-radius: 50%;
+		transform: translateY(-50%);
+		transition: transform 0.25s var(--wp--custom--ease, ease), opacity 0.25s ease;
+
+		&.is-prev {
+			left: 14px;
+		}
+
+		&.is-next {
+			right: 14px;
+		}
+
+		&:hover {
+			transform: translateY(-50%) scale(1.08);
+		}
+	}
+
+	&__bar {
+
+		@include glass-control;
+		position: absolute;
+		bottom: 14px;
+		left: 50%;
+		z-index: 2;
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		max-width: calc(100% - 28px);
+		padding: 7px 12px;
+		border-radius: 999px;
+		transform: translateX(-50%);
+	}
+
+	&__dots {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+	}
+
+	&__dot {
+		width: 8px;
+		height: 8px;
+		border: 0;
+		border-radius: 999px;
+		background: color-mix(in srgb, var(--wp--preset--color--contrast) 45%, transparent);
+		transition: width 0.3s var(--wp--custom--ease, ease), background-color 0.3s ease;
+
+		// Larger hit area than the visible dot.
+		position: relative;
+
+		&::after {
+			content: "";
+			position: absolute;
+			inset: -8px -3px;
+		}
+
+		&.is-active {
+			width: 22px;
+			background: var(--wp--preset--color--accent);
+		}
+	}
+
+	&__toggle {
+		display: grid;
+		place-items: center;
+		width: 22px;
+		height: 22px;
+		border: 0;
+		border-radius: 50%;
+		color: inherit;
+		background: transparent;
+
+		.is-play {
+			display: none;
+		}
+	}
+
+	&.is-paused &__toggle {
+
+		.is-play {
+			display: block;
+		}
+
+		.is-pause {
+			display: none;
+		}
+	}
+
+	[hidden] {
+		display: none;
+	}
+
+	@media (max-width: 600px) {
+
+		&__arrow {
+			width: 36px;
+			height: 36px;
+
+			&.is-prev {
+				left: 8px;
+			}
+
+			&.is-next {
+				right: 8px;
+			}
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+
+		&.is-fade &__track > *,
+		&__arrow,
+		&__dot {
+			transition: none;
+		}
+	}
+
+	@media (prefers-reduced-transparency: reduce) {
+
+		&__arrow,
+		&__bar,
+		figcaption {
+			background: var(--wp--custom--glass--solid);
+			-webkit-backdrop-filter: none;
+			backdrop-filter: none;
+		}
+	}
+
+	@media (forced-colors: active) {
+
+		&__arrow,
+		&__bar {
+			border-color: CanvasText;
+		}
+
+		&__dot {
+			background: GrayText;
+
+			&.is-active {
+				background: Highlight;
+			}
+		}
+	}
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+
+	.wp-block-lystral-slider__arrow,
+	.wp-block-lystral-slider__bar,
+	.wp-block-lystral-slider figcaption {
+		background: var(--wp--custom--glass--solid);
+	}
+}

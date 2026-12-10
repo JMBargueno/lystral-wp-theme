@@ -1,0 +1,35 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "lystral/slider",
+	"title": "Glass slider",
+	"category": "lystral",
+	"description": "A carousel of images, videos or covers that rotates on its own, with glass arrows and dots.",
+	"keywords": [ "slider", "carousel", "gallery", "slideshow", "video" ],
+	"textdomain": "lystral",
+	"attributes": {
+		"autoplay": { "type": "boolean", "default": true },
+		"interval": { "type": "number", "default": 5 },
+		"transition": { "type": "string", "default": "slide" },
+		"aspectRatio": { "type": "string", "default": "16/9" },
+		"arrows": { "type": "boolean", "default": true },
+		"dots": { "type": "boolean", "default": true },
+		"label": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [ "wide", "full" ],
+		"spacing": { "margin": true },
+		"dimensions": { "minHeight": true },
+		"__experimentalBorder": {
+			"radius": true,
+			"__experimentalDefaultControls": { "radius": true }
+		}
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"viewScript": "file:./view.js",
+	"render": "file:./render.php"
+}

@@ -1,0 +1,39 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "lystral/glass-card",
+	"title": "Glass card",
+	"category": "lystral",
+	"description": "A frosted glass container with adjustable blur and tint, an optional cursor spotlight and an optional whole-card link.",
+	"keywords": [ "card", "glass", "container", "panel" ],
+	"textdomain": "lystral",
+	"attributes": {
+		"blur": { "type": "number", "default": 16 },
+		"tint": { "type": "string", "default": "" },
+		"tintOpacity": { "type": "number", "default": 20 },
+		"spotlight": { "type": "boolean", "default": false },
+		"lift": { "type": "boolean", "default": false },
+		"url": { "type": "string", "default": "" },
+		"linkLabel": { "type": "string", "default": "" },
+		"opensInNewTab": { "type": "boolean", "default": false }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [ "wide", "full" ],
+		"color": { "text": true, "background": false, "link": true },
+		"typography": { "fontSize": true, "lineHeight": true },
+		"spacing": { "padding": true, "margin": true, "blockGap": true },
+		"dimensions": { "minHeight": true },
+		"layout": { "default": { "type": "default" } },
+		"__experimentalBorder": {
+			"radius": true,
+			"__experimentalDefaultControls": { "radius": true }
+		}
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"viewScript": "file:./view.js",
+	"render": "file:./render.php"
+}

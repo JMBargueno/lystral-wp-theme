@@ -1,0 +1,32 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "lystral/aurora",
+	"title": "Aurora backdrop",
+	"category": "lystral",
+	"description": "A section with soft drifting orbs of colored light behind its content, so glass placed on top has something to refract.",
+	"keywords": [ "background", "gradient", "glow", "section", "hero" ],
+	"textdomain": "lystral",
+	"attributes": {
+		"align": { "type": "string", "default": "full" },
+		"colorA": { "type": "string", "default": "" },
+		"colorB": { "type": "string", "default": "" },
+		"colorC": { "type": "string", "default": "" },
+		"intensity": { "type": "number", "default": 55 },
+		"animate": { "type": "boolean", "default": true },
+		"fixed": { "type": "boolean", "default": false }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [ "wide", "full" ],
+		"color": { "text": true, "background": true, "link": true },
+		"spacing": { "padding": true, "margin": true, "blockGap": true },
+		"dimensions": { "minHeight": true },
+		"layout": { "default": { "type": "constrained" } }
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

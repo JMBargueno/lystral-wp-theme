@@ -1,0 +1,187 @@
+// The template part that holds the header is what actually sticks: a sticky element can
+// only travel inside its parent, and the part's parent is the full-height site wrapper.
+.wp-site-blocks > header:has(.wp-block-lystral-glass-header),
+.wp-block-template-part:has(> .wp-block-lystral-glass-header) {
+	position: sticky;
+	top: var(--wp-admin--admin-bar--height, 0);
+	z-index: 100;
+	pointer-events: none;
+
+	@media (max-width: 600px) {
+		top: 0;
+	}
+}
+
+// Placed straight in the page content (a landing on the blank template), the block
+// itself sticks: its parent is the full-height content area.
+.wp-block-post-content > .wp-block-lystral-glass-header {
+	position: sticky;
+	top: var(--wp-admin--admin-bar--height, 0);
+	z-index: 100;
+	max-width: none;
+
+	// Right before a cover, the header floats over it instead of pushing it down,
+	// so a full-height cover fills the viewport exactly.
+	&:has(+ .wp-block-cover) {
+		height: 0;
+	}
+
+	@media (max-width: 600px) {
+		top: 0;
+	}
+}
+
+.wp-block-lystral-glass-header {
+	--lystral-header-max: 1280px;
+	--lystral-header-shrunk: 980px;
+	--lystral-header-top: 12px;
+	--lystral-header-blur: 14px;
+
+	box-sizing: border-box;
+	padding-inline: 12px;
+	pointer-events: none;
+	width: 100%;
+
+	&__bar {
+		position: relative;
+		isolation: isolate;
+		box-sizing: border-box;
+		display: flex;
+		align-items: center;
+		gap: var(--wp--style--block-gap, clamp(0.75rem, 2vw, 1.5rem));
+		width: min(var(--lystral-header-shrunk), 100%);
+		margin: var(--lystral-header-top) auto 0;
+		padding: 10px 10px 10px 20px;
+		border-radius: 999px;
+		pointer-events: auto;
+
+		> * {
+			margin-block: 0;
+		}
+
+		// Whatever comes first (logo or title) stays left; the navigation pushes right.
+		> .wp-block-navigation {
+			margin-left: auto;
+		}
+
+		> .wp-block-buttons .wp-block-button__link {
+			padding: 0.7em 1.25em;
+			white-space: nowrap;
+		}
+
+		&::before,
+		&::after {
+			content: "";
+			position: absolute;
+			inset: 0;
+			z-index: -1;
+			border-radius: inherit;
+			pointer-events: none;
+		}
+
+		&::before {
+			background:
+				var(--wp--custom--glass--sheen),
+				var(--wp--custom--glass--fill),
+				color-mix(in srgb, var(--wp--preset--color--base) 55%, transparent);
+			box-shadow: var(--wp--custom--glass--shadow);
+			-webkit-backdrop-filter:
+				blur(var(--lystral-header-blur))
+				saturate(var(--wp--custom--glass--saturate))
+				brightness(var(--wp--custom--glass--brightness));
+			backdrop-filter:
+				blur(var(--lystral-header-blur))
+				saturate(var(--wp--custom--glass--saturate))
+				brightness(var(--wp--custom--glass--brightness));
+		}
+
+		&::after {
+			padding: 1px;
+			background: var(--wp--custom--glass--border);
+			-webkit-mask:
+				linear-gradient(#000 0 0) content-box,
+				linear-gradient(#000 0 0);
+			-webkit-mask-composite: xor;
+			mask:
+				linear-gradient(#000 0 0) content-box exclude,
+				linear-gradient(#000 0 0);
+		}
+	}
+
+	&.is-ready &__bar {
+		transition:
+			width 0.5s var(--wp--custom--ease),
+			margin-top 0.5s var(--wp--custom--ease),
+			padding 0.5s var(--wp--custom--ease);
+
+		&::before,
+		&::after {
+			transition:
+				opacity 0.45s var(--wp--custom--ease),
+				transform 0.5s var(--wp--custom--ease);
+		}
+	}
+
+	// At the top of the page: wide, transparent, no glass.
+	&.has-shrink.is-at-top &__bar {
+		width: min(var(--lystral-header-max), 100%);
+		margin-top: 0;
+		padding: 16px 8px;
+
+		&::before,
+		&::after {
+			opacity: 0;
+			transform: scale(1.02);
+		}
+	}
+
+	// The open mobile menu always sits on glass.
+	&.has-shrink.is-at-top &__bar:has(.wp-block-navigation__responsive-container.is-menu-open) {
+
+		&::before,
+		&::after {
+			opacity: 1;
+			transform: none;
+		}
+	}
+
+	@media (max-width: 600px) {
+		padding-inline: 8px;
+
+		&__bar {
+			gap: 0.5rem;
+			padding: 8px 8px 8px 16px;
+
+			> .wp-block-buttons .wp-block-button__link {
+				padding: 0.6em 1em;
+			}
+		}
+
+		&.has-shrink.is-at-top &__bar {
+			padding: 12px 4px;
+		}
+	}
+
+	@media (prefers-reduced-transparency: reduce) {
+
+		&__bar::before {
+			background: var(--wp--custom--glass--solid);
+			-webkit-backdrop-filter: none;
+			backdrop-filter: none;
+		}
+	}
+
+	@media (forced-colors: active) {
+
+		&__bar {
+			border: 1px solid CanvasText;
+		}
+	}
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+
+	.wp-block-lystral-glass-header__bar::before {
+		background: var(--wp--custom--glass--solid);
+	}
+}

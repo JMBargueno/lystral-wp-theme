@@ -1,0 +1,114 @@
+@property --lystral-spot {
+	syntax: "<number>";
+	inherits: true;
+	initial-value: 0;
+}
+
+.wp-block-lystral-glass-card {
+	--lystral-card-blur: var(--wp--custom--glass--blur);
+
+	position: relative;
+	isolation: isolate;
+	box-sizing: border-box;
+	border-radius: var(--wp--custom--radius--large);
+	padding: var(--wp--preset--spacing--50);
+
+	&::before,
+	&::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		border-radius: inherit;
+		pointer-events: none;
+	}
+
+	&::before {
+		background:
+			var(--wp--custom--glass--sheen),
+			var(--wp--custom--glass--fill),
+			var(--lystral-tint, var(--wp--custom--glass--tint));
+		box-shadow: var(--wp--custom--glass--shadow);
+		-webkit-backdrop-filter:
+			blur(var(--lystral-card-blur))
+			saturate(var(--wp--custom--glass--saturate))
+			brightness(var(--wp--custom--glass--brightness));
+		backdrop-filter:
+			blur(var(--lystral-card-blur))
+			saturate(var(--wp--custom--glass--saturate))
+			brightness(var(--wp--custom--glass--brightness));
+	}
+
+	&::after {
+		padding: 1px;
+		background: var(--wp--custom--glass--border);
+		-webkit-mask:
+			linear-gradient(#000 0 0) content-box,
+			linear-gradient(#000 0 0);
+		-webkit-mask-composite: xor;
+		mask:
+			linear-gradient(#000 0 0) content-box exclude,
+			linear-gradient(#000 0 0);
+	}
+
+	&.has-spotlight {
+		transition: --lystral-spot 0.45s var(--wp--custom--ease);
+
+		&::before {
+			background:
+				radial-gradient(20rem circle at var(--lystral-mx, 50%) var(--lystral-my, 0%), color-mix(in srgb, var(--wp--preset--color--accent) calc(var(--lystral-spot) * 100%), transparent), transparent 65%),
+				var(--wp--custom--glass--sheen),
+				var(--wp--custom--glass--fill),
+				var(--lystral-tint, var(--wp--custom--glass--tint));
+		}
+
+		&:hover {
+			--lystral-spot: 0.3;
+		}
+	}
+
+	&.has-lift {
+		transition:
+			transform 0.4s var(--wp--custom--ease),
+			--lystral-spot 0.45s var(--wp--custom--ease);
+
+		&:hover {
+			transform: translateY(-4px);
+		}
+	}
+
+	// Whole-card link: a stretched anchor under the card's own links and buttons.
+	&__link {
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+		border-radius: inherit;
+		margin: 0 !important;
+		max-width: none !important;
+	}
+
+	&.has-link :is(a, button):not(.wp-block-lystral-glass-card__link) {
+		position: relative;
+		z-index: 2;
+	}
+
+	@media (prefers-reduced-transparency: reduce) {
+
+		&::before {
+			background: var(--wp--custom--glass--solid);
+			-webkit-backdrop-filter: none;
+			backdrop-filter: none;
+		}
+	}
+
+	@media (forced-colors: active) {
+		border: 1px solid CanvasText;
+	}
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+
+	.wp-block-lystral-glass-card::before {
+		background: var(--wp--custom--glass--solid);
+	}
+}

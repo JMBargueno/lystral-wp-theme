@@ -1,0 +1,8 @@
+// Fixed positioning would escape the block in the editor canvas; keep the orbs in place there.
+.editor-styles-wrapper .wp-block-lystral-aurora.is-fixed {
+	isolation: isolate;
+
+	> .wp-block-lystral-aurora__orbs {
+		position: absolute;
+	}
+}

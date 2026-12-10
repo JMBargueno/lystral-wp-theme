@@ -25,7 +25,7 @@ Everything is edited from the site editor. There is no page builder, no jQuery a
 
 ## Screenshots
 
-All of them come from the local demo in this repository (`npm run playground`) and are regenerated with `npm run screenshots`. The demo runs in Spanish to show the bundled translation, which is why the interface text is in Spanish.
+All of them come from the local demo in this repository (`npm run playground`) and are regenerated with `npm run screenshots`.
 
 | | |
 |---|---|
@@ -255,7 +255,7 @@ npm run playground
 
 To cut a release: `npm run build`, `npm run i18n` and `npm run zip`, in that order.
 
-`npm run screenshots` uses an installed Chrome or Edge. If it is not in a usual location, point to it with the `CHROME_PATH` environment variable.
+`npm run screenshots` switches the demo to English while it runs and puts the language back afterwards. It uses an installed Chrome or Edge. If it is not in a usual location, point to it with the `CHROME_PATH` environment variable.
 
 The `demo/local/` folder is ignored by git. If `demo/local/setup.php` exists, the demo runs it on start; use it to keep test pages of your own out of the repository.
 

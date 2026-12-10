@@ -77,6 +77,12 @@ async function rest( path, options = {} ) {
 	);
 }
 
+// The demo runs in Spanish; the screenshots are taken in English (an empty language) and the language is put back.
+await open( '/' );
+const { language } = await rest( '/wp/v2/settings' );
+await rest( '/wp/v2/settings', { method: 'POST', body: { language: '' } } );
+
+try {
 // ---- dark (default) ----
 await open( '/' );
 await shot( 'home-hero.jpg' );
@@ -150,4 +156,8 @@ try {
 	} );
 }
 
-await browser.close();
+} finally {
+	await open( '/' );
+	await rest( '/wp/v2/settings', { method: 'POST', body: { language } } );
+	await browser.close();
+}

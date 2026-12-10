@@ -179,6 +179,20 @@
 		transform: translateX(-50%);
 	}
 
+	// A video's own controls run along its bottom edge. While a video slide is shown the
+	// bar moves to the top-right corner, and the caption chip leaves room for it.
+	&:has(.wp-block-lystral-slider__track > .wp-block-video.is-active) .wp-block-lystral-slider__bar {
+		top: 14px;
+		right: 14px;
+		bottom: auto;
+		left: auto;
+		transform: none;
+	}
+
+	&__track > .wp-block-video figcaption {
+		max-width: calc(100% - 28px - 11.5rem);
+	}
+
 	&__dots {
 		display: flex;
 		align-items: center;

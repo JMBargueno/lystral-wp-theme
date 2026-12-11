@@ -254,6 +254,37 @@
 				right: 8px;
 			}
 		}
+
+		// On phones the slider is short, so a raised bar would sit over the video's
+		// centred play button. Keep it at the bottom instead, and a little smaller.
+		&__bar {
+			bottom: 8px;
+			gap: 8px;
+			padding: 5px 9px;
+		}
+
+		&__dots {
+			gap: 5px;
+		}
+
+		&__dot {
+			width: 6px;
+			height: 6px;
+
+			&.is-active {
+				width: 16px;
+			}
+		}
+
+		&__toggle {
+			width: 18px;
+			height: 18px;
+
+			svg {
+				width: 12px;
+				height: 12px;
+			}
+		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {

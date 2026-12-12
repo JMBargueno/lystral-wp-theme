@@ -14,6 +14,7 @@ Everything is edited from the site editor. There is no page builder, no jQuery a
 - [What is included](#what-is-included)
 - [Blocks](#blocks)
 - [Lystral Sliders (companion plugin)](#lystral-sliders-companion-plugin)
+- [Lystral Compare (companion plugin)](#lystral-compare-companion-plugin)
 - [Glass styles for core blocks](#glass-styles-for-core-blocks)
 - [Templates, parts and patterns](#templates-parts-and-patterns)
 - [Customization](#customization)
@@ -69,7 +70,7 @@ npm install
 npm run build
 ```
 
-Then copy `lystral/` into `wp-content/themes/` and activate the theme. The optional [Lystral Sliders](#lystral-sliders-companion-plugin) plugin is the `lystral-sliders/` folder, built by the same command.
+Then copy `lystral/` into `wp-content/themes/` and activate the theme. The optional [Lystral Sliders](#lystral-sliders-companion-plugin) and [Lystral Compare](#lystral-compare-companion-plugin) plugins are the `lystral-sliders/` and `lystral-compare/` folders, built by the same command.
 
 ## What is included
 
@@ -167,6 +168,33 @@ Changing a slider updates every page that shows it. Photos and videos deleted fr
 
 Install it like any plugin: upload `lystral-sliders.zip` (built with `npm run zip`) in **Plugins → Add New Plugin → Upload Plugin**, or copy the built `lystral-sliders/` folder into `wp-content/plugins/`. It requires WordPress 6.7 and PHP 8.0, and is translated into Spanish.
 
+## Lystral Compare (companion plugin)
+
+`lystral-compare/` is an optional plugin with one block, **Before and after** (`lystral-compare/before-after`): two photos on top of each other and a divider the visitor drags to reveal one or the other. Useful for transformations, renovations or retouching.
+
+- **Add it** from the inserter (it is in *Media*), then pick the "before" and the "after" photo, uploading them or choosing them from the Media Library. Change either one later with **Replace "before"** and **Replace "after"** in the block toolbar.
+- **Drag the divider on the selected block** to choose where it starts, or set it in the sidebar.
+
+| Setting | What it does | Default |
+|---|---|---|
+| Shape | 4:5, 3:4, 1:1, 4:3, 3:2, 16:9, or the same as the "after" photo. Both photos are cropped to fill it | 4:5 |
+| Divider starts at | Where the divider sits when the page loads, from 0 to 100% | 50% |
+| Show labels | Pills in the top corners | On, "Before" and "After" |
+| "Before" / "After" label | Their text; leave one empty to hide it | Before, After |
+| Accent color | Colors the "after" label, the arrows on the divider and the keyboard focus ring. Any palette color or a custom one | The theme's accent color |
+| Alternative text | A description of each photo | The one in the Media Library |
+
+It also supports border radius, margin, and wide or full alignment.
+
+Behavior:
+
+- Visitors drag with the mouse, a finger or a pen, or click anywhere on the photo. A vertical swipe on a phone still scrolls the page.
+- With the keyboard it is a slider: arrows move it 2% (10% with Shift), Page Up and Page Down 10%, Home and End to either edge. Screen readers hear how much of the "before" photo is shown.
+- Without JavaScript the two photos show split at the starting position.
+- Without an accent color of its own it uses the theme's accent color, and the theme's radius when Lystral is active, with its own fallbacks under any other theme.
+
+Install it like Lystral Sliders: upload `lystral-compare.zip` (built with `npm run zip`), or copy the built `lystral-compare/` folder into `wp-content/plugins/`. It requires WordPress 6.7 and PHP 8.0, and is translated into Spanish.
+
 ## Glass styles for core blocks
 
 Pick them in the block's **Styles** panel.
@@ -260,20 +288,20 @@ npm run build
 npm run playground
 ```
 
-`npm run playground` starts a throwaway WordPress at `http://127.0.0.1:9400` with [WordPress Playground](https://wordpress.github.io/wordpress-playground/), with no PHP or database to install. It mounts the theme and the Lystral Sliders plugin, activates them, switches the site to Spanish and imports the content in `demo/`: a home page made of patterns, a page with every pattern, a kitchen sink of core blocks, a few posts, and a "Saved slider" page that shows a demo slider (four generated gradients and a short clip from `demo/media/`) through the block and the shortcode. Every start begins from scratch.
+`npm run playground` starts a throwaway WordPress at `http://127.0.0.1:9400` with [WordPress Playground](https://wordpress.github.io/wordpress-playground/), with no PHP or database to install. It mounts the theme and the Lystral Sliders and Lystral Compare plugins, activates them, switches the site to Spanish and imports the content in `demo/`: a home page made of patterns, a page with every pattern, a kitchen sink of core blocks, a few posts, and a "Saved slider" page that shows a demo slider (four generated gradients and a short clip from `demo/media/`) through the block and the shortcode, and a "Before and after" page with the comparison block in four variations. Every start begins from scratch.
 
 | Command | What it does |
 |---|---|
-| `npm run build` | Builds the theme's blocks (`src/blocks` into `lystral/build/blocks`) and the plugin's block (`src/lystral-sliders` into `lystral-sliders/build`). |
-| `npm run build:theme` / `npm run build:sliders` | Builds only one of the two. |
-| `npm run start` / `npm run start:sliders` | Rebuilds the theme's or the plugin's blocks on save. |
+| `npm run build` | Builds the theme's blocks (`src/blocks` into `lystral/build/blocks`) and the plugins' blocks (`src/lystral-sliders` into `lystral-sliders/build`, `src/lystral-compare` into `lystral-compare/build`). |
+| `npm run build:theme` / `npm run build:sliders` / `npm run build:compare` | Builds only one of them. |
+| `npm run start` / `npm run start:sliders` / `npm run start:compare` | Rebuilds the theme's or a plugin's blocks on save. |
 | `npm run playground` | Starts the local demo WordPress. |
 | `npm run lint:js` | Lints the blocks' JavaScript. |
 | `npm run lint:css` | Lints the blocks' SCSS and the theme's and plugin's CSS. |
-| `npm run i18n` | Regenerates `lystral/languages` and `lystral-sliders/languages` from `i18n/`. |
+| `npm run i18n` | Regenerates `lystral/languages`, `lystral-sliders/languages` and `lystral-compare/languages` from `i18n/`. |
 | `npm run fonts` | Copies the variable fonts from `@fontsource` into `lystral/assets/fonts`. |
 | `npm run screenshots` | Retakes the screenshots in `docs/screenshots` (with the demo running). |
-| `npm run zip` | Produces `lystral.zip` and `lystral-sliders.zip`, ready to upload to WordPress. |
+| `npm run zip` | Produces `lystral.zip`, `lystral-sliders.zip` and `lystral-compare.zip`, ready to upload to WordPress. |
 
 To cut a release: `npm run build`, `npm run i18n` and `npm run zip`, in that order.
 
@@ -287,7 +315,7 @@ The source is in English and the text domain is `lystral`. The Spanish translati
 
 `npm run i18n` scans the theme, reports untranslated strings, and writes the `.po`, `.mo`, `.l10n.php` and the JSON files the block editor loads into `lystral/languages`. To add another language, create `i18n/<locale>.json` with the same keys.
 
-The plugin works the same way with the text domain `lystral-sliders`: its translations are in `i18n/lystral-sliders/<locale>.json` and are written to `lystral-sliders/languages`.
+The plugins work the same way with the text domains `lystral-sliders` and `lystral-compare`: their translations are in `i18n/<plugin>/<locale>.json` and are written to `<plugin>/languages`.
 
 ## Repository layout
 
@@ -308,11 +336,15 @@ lystral-sliders/         The companion plugin
 ├─ inc/                  Sliders post type, admin screen, rendering, block and shortcode
 ├─ assets/               Admin screen script and styles, fallback styles
 └─ languages/            Generated translations
+lystral-compare/         The before and after plugin
+├─ lystral-compare.php   Plugin header and block registration
+└─ languages/            Generated translations
 src/blocks/              Sources of the theme's own blocks
 src/lystral-sliders/     Source of the plugin's Saved slider block
+src/lystral-compare/     Source of the Before and after block
 src/shared/              Utilities shared between blocks
 demo/                    Content for the local demo
-i18n/                    Translation sources (the plugin's in i18n/lystral-sliders/)
+i18n/                    Translation sources (the plugins' in i18n/lystral-sliders/ and i18n/lystral-compare/)
 scripts/                 Fonts, translations, screenshots and packaging
 docs/screenshots/        The screenshots in this README
 blueprint.json           WordPress Playground blueprint

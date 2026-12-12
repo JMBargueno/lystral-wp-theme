@@ -1,0 +1,140 @@
+/**
+ * Before and after comparison. Uses the Lystral theme's tokens when it is active, with
+ * fallbacks so it looks right under any theme.
+ */
+.wp-block-lystral-compare-before-after {
+	--lystral-compare-position: 50%;
+	--lystral-compare-accent: var(--wp--preset--color--accent, #b8f400);
+
+	position: relative;
+	overflow: hidden;
+	border-radius: var(--wp--custom--radius--medium, 1rem);
+	background: rgb(0 0 0 / 30%);
+	cursor: ew-resize;
+	user-select: none;
+	-webkit-user-select: none;
+	// Let a vertical swipe scroll the page; horizontal moves drag the divider.
+	touch-action: pan-y;
+	isolation: isolate;
+
+	img {
+		display: block;
+		width: 100%;
+		max-width: none;
+		margin: 0;
+		pointer-events: none;
+		user-select: none;
+		-webkit-user-drag: none;
+	}
+
+	&.has-ratio .lystral-compare__after,
+	.lystral-compare__before-image {
+		position: absolute;
+		inset: 0;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	&.is-ratio-auto .lystral-compare__after {
+		height: auto;
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--lystral-compare-accent);
+		outline-offset: 3px;
+	}
+}
+
+.lystral-compare__before {
+	position: absolute;
+	inset: 0;
+	clip-path: inset(0 calc(100% - var(--lystral-compare-position)) 0 0);
+	pointer-events: none;
+}
+
+.lystral-compare__label {
+	position: absolute;
+	top: 0.75rem;
+	z-index: 2;
+	padding: 0.15em 0.75em;
+	border: 1px solid rgb(255 255 255 / 15%);
+	border-radius: 999px;
+	background: rgb(0 0 0 / 55%);
+	color: #fff;
+	font-size: 0.75rem;
+	font-weight: 500;
+	line-height: 1.6;
+	pointer-events: none;
+	-webkit-backdrop-filter: blur(12px);
+	backdrop-filter: blur(12px);
+
+	&.is-before {
+		left: 0.75rem;
+	}
+
+	&.is-after {
+		right: 0.75rem;
+		border-color: color-mix(in srgb, var(--lystral-compare-accent) 40%, transparent);
+		color: var(--lystral-compare-accent);
+	}
+}
+
+.lystral-compare__divider {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: var(--lystral-compare-position);
+	z-index: 3;
+	width: 2px;
+	margin-left: -1px;
+	background: rgb(255 255 255 / 85%);
+	box-shadow: 0 0 12px rgb(255 255 255 / 60%);
+	pointer-events: none;
+}
+
+// Its own element, clamped so it stays whole when the divider reaches an edge.
+.lystral-compare__knob {
+	position: absolute;
+	top: 50%;
+	left: clamp(1.25rem, var(--lystral-compare-position), calc(100% - 1.25rem));
+	z-index: 4;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 2.25rem;
+	height: 2.25rem;
+	border: 1px solid rgb(255 255 255 / 35%);
+	border-radius: 50%;
+	background: rgb(18 22 30 / 80%);
+	box-shadow: 0 8px 24px rgb(0 0 0 / 35%);
+	color: var(--lystral-compare-accent);
+	transform: translate(-50%, -50%);
+	transition: transform 0.2s ease;
+	-webkit-backdrop-filter: blur(12px);
+	backdrop-filter: blur(12px);
+
+	pointer-events: none;
+
+	.wp-block-lystral-compare-before-after.is-dragging & {
+		transform: translate(-50%, -50%) scale(1.1);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.lystral-compare__knob {
+		transition: none;
+	}
+}
+
+@media (forced-colors: active) {
+
+	.lystral-compare__divider {
+		background: CanvasText;
+	}
+
+	.lystral-compare__knob,
+	.lystral-compare__label {
+		border-color: CanvasText;
+	}
+}

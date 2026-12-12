@@ -1,0 +1,42 @@
+// Before both photos are chosen, the block shows two pickers side by side.
+.wp-block-lystral-compare-before-after.lystral-compare-setup {
+	overflow: visible;
+	border-radius: 0;
+	background: none;
+	cursor: auto;
+	touch-action: auto;
+	user-select: auto;
+	-webkit-user-select: auto;
+}
+
+.lystral-compare-setup__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	gap: 1rem;
+}
+
+.lystral-compare-setup__chosen {
+	margin: 0;
+
+	img {
+		display: block;
+		width: 100%;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+		border-radius: 0.5rem;
+	}
+
+	figcaption {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.5rem;
+		margin-top: 0.5rem;
+		font-weight: 600;
+	}
+}
+
+// Outside the selected block, the preview does not react to the pointer.
+.wp-block-lystral-compare-before-after:not(.is-selected):not(.lystral-compare-setup) {
+	cursor: default;
+}

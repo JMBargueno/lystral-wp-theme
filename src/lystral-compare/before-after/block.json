@@ -1,0 +1,38 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "lystral-compare/before-after",
+	"title": "Before and after",
+	"category": "media",
+	"description": "Two photos on top of each other, with a divider the visitor drags to reveal one or the other.",
+	"keywords": [ "compare", "before", "after", "comparison", "slider", "photos", "transformation" ],
+	"textdomain": "lystral-compare",
+	"attributes": {
+		"beforeId": { "type": "number", "default": 0 },
+		"beforeUrl": { "type": "string", "default": "" },
+		"beforeAlt": { "type": "string", "default": "" },
+		"afterId": { "type": "number", "default": 0 },
+		"afterUrl": { "type": "string", "default": "" },
+		"afterAlt": { "type": "string", "default": "" },
+		"beforeLabel": { "type": "string" },
+		"afterLabel": { "type": "string" },
+		"showLabels": { "type": "boolean", "default": true },
+		"position": { "type": "number", "default": 50 },
+		"aspectRatio": { "type": "string", "default": "4/5" },
+		"accentColor": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"spacing": { "margin": true },
+		"__experimentalBorder": {
+			"radius": true,
+			"__experimentalDefaultControls": { "radius": true }
+		}
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"viewScript": "file:./view.js",
+	"render": "file:./render.php"
+}

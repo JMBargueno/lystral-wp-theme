@@ -12,6 +12,10 @@
 			"pluginPath": "lystral-sliders/lystral-sliders.php"
 		},
 		{
+			"step": "activatePlugin",
+			"pluginPath": "lystral-compare/lystral-compare.php"
+		},
+		{
 			"step": "setSiteLanguage",
 			"language": "es_ES"
 		},

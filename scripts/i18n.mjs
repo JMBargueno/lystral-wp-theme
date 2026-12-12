@@ -235,6 +235,7 @@ function build( { name, domain, php, js, i18nDir, out, fileName, blockName } ) {
 // ---- projects ----
 const theme = join( root, 'lystral' );
 const plugin = join( root, 'lystral-sliders' );
+const compare = join( root, 'lystral-compare' );
 
 const projects = [
 	{
@@ -273,6 +274,23 @@ const projects = [
 		out: join( plugin, 'languages' ),
 		fileName: ( locale ) => `lystral-sliders-${ locale }`,
 		blockName: ( dir ) => `lystral-sliders/${ dir }`,
+	},
+	{
+		name: 'Lystral Compare',
+		domain: 'lystral-compare',
+		...collect( {
+			domain: 'lystral-compare',
+			phpFiles: [
+				join( compare, 'lystral-compare.php' ),
+				...files( join( root, 'src', 'lystral-compare' ), '.php' ),
+			],
+			blocksDir: join( root, 'src', 'lystral-compare' ),
+			headers: [ join( compare, 'lystral-compare.php' ) ],
+		} ),
+		i18nDir: join( root, 'i18n', 'lystral-compare' ),
+		out: join( compare, 'languages' ),
+		fileName: ( locale ) => `lystral-compare-${ locale }`,
+		blockName: ( dir ) => `lystral-compare/${ dir }`,
 	},
 ];
 

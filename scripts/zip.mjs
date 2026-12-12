@@ -1,5 +1,6 @@
 // Packages the theme and the companion plugin as installable zips in the project root:
-// lystral.zip (from lystral/) and lystral-sliders.zip (from lystral-sliders/).
+// lystral.zip (from lystral/), lystral-sliders.zip (from lystral-sliders/) and
+// lystral-compare.zip (from lystral-compare/).
 import { createWriteStream } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -26,3 +27,4 @@ const pack = ( folder ) =>
 
 await pack( 'lystral' );
 await pack( 'lystral-sliders' );
+await pack( 'lystral-compare' );

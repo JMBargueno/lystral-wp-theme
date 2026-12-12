@@ -176,6 +176,96 @@ if ( post_type_exists( 'lystral_slider' ) && function_exists( 'imagecreatetrueco
 	);
 }
 
+// A page for the Lystral Compare plugin: two generated photos, "before" in cool greys and
+// "after" in warm light, shown with the block in two shapes.
+if ( WP_Block_Type_Registry::get_instance()->is_registered( 'lystral-compare/before-after' ) && function_exists( 'imagecreatetruecolor' ) ) {
+	require_once ABSPATH . 'wp-admin/includes/image.php';
+	require_once ABSPATH . 'wp-admin/includes/media.php';
+
+	$uploads = wp_upload_dir();
+	$compare = array();
+
+	foreach ( array(
+		'before' => array( array( 40, 46, 58 ), array( 92, 100, 116 ), 'Before: a grey room' ),
+		'after'  => array( array( 255, 196, 120 ), array( 196, 70, 120 ), 'After: the same room in warm light' ),
+	) as $side => $look ) {
+		$image = imagecreatetruecolor( 1200, 1500 );
+
+		for ( $y = 0; $y < 1500; $y++ ) {
+			$t     = $y / 1499;
+			$color = imagecolorallocate(
+				$image,
+				(int) ( $look[0][0] + ( $look[1][0] - $look[0][0] ) * $t ),
+				(int) ( $look[0][1] + ( $look[1][1] - $look[0][1] ) * $t ),
+				(int) ( $look[0][2] + ( $look[1][2] - $look[0][2] ) * $t )
+			);
+			imageline( $image, 0, $y, 1199, $y, $color );
+		}
+
+		// A shape in the middle, so the divider has something to cut across.
+		imagefilledellipse( $image, 600, 700, 620, 620, imagecolorallocatealpha( $image, 255, 255, 255, 'after' === $side ? 70 : 105 ) );
+
+		$file = $uploads['path'] . "/demo-compare-$side.jpg";
+		imagejpeg( $image, $file, 85 );
+		imagedestroy( $image );
+
+		$attachment = wp_insert_attachment(
+			array(
+				'post_title'     => ucfirst( $side ),
+				'post_mime_type' => 'image/jpeg',
+				'post_status'    => 'inherit',
+			),
+			$file
+		);
+		wp_update_attachment_metadata( $attachment, wp_generate_attachment_metadata( $attachment, $file ) );
+
+		$compare[ $side ] = array(
+			'id'  => $attachment,
+			'url' => wp_get_attachment_image_url( $attachment, 'large' ),
+			'alt' => $look[2],
+		);
+	}
+
+	$block = static fn( array $extra ) => '<!-- wp:lystral-compare/before-after ' . wp_json_encode(
+		array_merge(
+			array(
+				'beforeId'  => $compare['before']['id'],
+				'beforeUrl' => $compare['before']['url'],
+				'beforeAlt' => $compare['before']['alt'],
+				'afterId'   => $compare['after']['id'],
+				'afterUrl'  => $compare['after']['url'],
+				'afterAlt'  => $compare['after']['alt'],
+			),
+			$extra
+		),
+		JSON_UNESCAPED_SLASHES
+	) . ' /-->';
+
+	wp_insert_post(
+		array(
+			'post_type'    => 'page',
+			'post_status'  => 'publish',
+			'post_name'    => 'before-and-after',
+			'post_title'   => 'Before and after',
+			'post_content' => "<!-- wp:columns {\"align\":\"wide\"} -->
+<div class=\"wp-block-columns alignwide\"><!-- wp:column -->
+<div class=\"wp-block-column\">" . $block( array() ) . "</div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class=\"wp-block-column\">" . $block( array( 'position' => 30 ) ) . "</div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class=\"wp-block-column\">" . $block( array( 'beforeLabel' => 'Week 1', 'afterLabel' => 'Week 16', 'position' => 70, 'accentColor' => '#c4f82a' ) ) . "</div>
+<!-- /wp:column --></div>
+<!-- /wp:columns -->
+
+" . $block( array( 'aspectRatio' => '16/9', 'align' => 'wide' ) ),
+		)
+	);
+}
+
 // Optional private pages that are not part of the repository.
 if ( file_exists( "$demo/local/setup.php" ) ) {
 	require "$demo/local/setup.php";

@@ -1,0 +1,62 @@
+msgid ""
+msgstr "Project-Id-Version: Lystral Compare
+Language: es_ES
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+Plural-Forms: nplurals=2; plural=(n != 1);
+"
+
+msgid "%d%% before"
+msgstr "Se ve un %d %% de la foto de antes"
+
+msgid "A before and after block: pick two photos and drag the divider to reveal one or the other. Styled to match the Lystral theme, and works with any theme."
+msgstr "Un bloque de antes y después: elige dos fotos y arrastra el divisor para mostrar una u otra. Con el estilo del tema Lystral, y funciona con cualquier tema."
+
+msgid "After"
+msgstr "Después"
+
+msgid "Before"
+msgstr "Antes"
+
+msgid "Before and after comparison"
+msgstr "Comparador antes y después"
+
+msgid "Lystral Compare"
+msgstr "Lystral Compare"
+
+msgctxt "block description"
+msgid "Two photos on top of each other, with a divider the visitor drags to reveal one or the other."
+msgstr "Dos fotos superpuestas, con un divisor que el visitante arrastra para mostrar una u otra."
+
+msgctxt "block keyword"
+msgid "after"
+msgstr "después"
+
+msgctxt "block keyword"
+msgid "before"
+msgstr "antes"
+
+msgctxt "block keyword"
+msgid "compare"
+msgstr "comparar"
+
+msgctxt "block keyword"
+msgid "comparison"
+msgstr "comparación"
+
+msgctxt "block keyword"
+msgid "photos"
+msgstr "fotos"
+
+msgctxt "block keyword"
+msgid "slider"
+msgstr "slider"
+
+msgctxt "block keyword"
+msgid "transformation"
+msgstr "transformación"
+
+msgctxt "block title"
+msgid "Before and after"
+msgstr "Antes y después"
